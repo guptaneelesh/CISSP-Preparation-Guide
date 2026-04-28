@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CISSP Preparation Guide — All 8 Domains (Detailed)</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --dl-green:#86BC25;--dl-black:#000;--dl-neon-green:#86EB22;--dl-blue:#00A3E0;
+  --dl-light-blue:#A0DCFF;--dl-dark-gray:#282728;--dl-gray:#E6E6E6;--dl-white:#FFF;
+  --dl-gradient-green:linear-gradient(135deg,#86BC25,#86EB22);
+  --dl-gradient-full:linear-gradient(135deg,#B7E320,#63C631,#3FC3EC);
+  --dl-bg-light:#F5F5F5;--dl-text-primary:#282728;--dl-text-secondary:#555;--dl-border:#E6E6E6;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Open Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--dl-bg-light);color:var(--dl-text-primary);line-height:1.65}
+
+/* ── Brand Bar ── */
+.brand-bar{height:5px;background:var(--dl-gradient-full);position:sticky;top:0;z-index:1000}
+
+/* ── Hero ── */
+.hero{background:var(--dl-dark-gray);color:#E6E6E6;padding:48px 32px 36px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;width:520px;height:520px;border-radius:50%;border:1.5px solid rgba(134,235,34,.09);top:-230px;right:-110px;pointer-events:none}
+.hero::after{content:'';position:absolute;width:360px;height:360px;border-radius:50%;border:1.5px solid rgba(0,163,224,.07);bottom:-170px;left:-90px;pointer-events:none}
+.hero-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1}
+.hero h1{font-size:2.4rem;font-weight:300;letter-spacing:-.5px;margin-bottom:6px}
+.hero h1 em{font-style:italic;color:var(--dl-neon-green);font-weight:700}
+.hero p{color:#A0A0A0;font-size:.92rem;max-width:660px}
+.hero .stats{display:flex;gap:28px;margin-top:18px;flex-wrap:wrap}
+.hero .stat{text-align:center}
+.hero .stat-num{font-size:1.6rem;font-weight:700;color:var(--dl-neon-green)}
+.hero .stat-label{font-size:.7rem;text-transform:uppercase;letter-spacing:1px;color:#888;margin-top:2px}
+
+/* ── Layout ── */
+.layout{display:flex;max-width:1260px;margin:0 auto}
+
+/* ── Sidebar ── */
+.sidebar{width:260px;min-width:260px;background:var(--dl-dark-gray);padding:20px 0;position:sticky;top:5px;height:calc(100vh - 5px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#444 transparent}
+.sidebar h3{font-size:.68rem;text-transform:uppercase;letter-spacing:1.2px;color:#666;padding:0 18px;margin:14px 0 8px}
+.sidebar a{display:block;padding:8px 18px;color:#aaa;text-decoration:none;font-size:.79rem;border-left:3px solid transparent;transition:all .2s}
+.sidebar a:hover,.sidebar a.active{color:#fff;background:rgba(134,188,37,.08);border-left-color:var(--dl-green)}
+.sidebar a .day{font-size:.62rem;color:#666;margin-left:3px}
+.sidebar .sep{height:1px;background:#3a3a3a;margin:10px 18px}
+
+/* ── Main ── */
+.main{flex:1;padding:28px 36px 80px;min-width:0}
+
+/* Domain Section */
+.domain-section{margin-bottom:60px;scroll-margin-top:20px}
+.domain-header{display:flex;align-items:center;gap:16px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid var(--dl-green)}
+.domain-num{width:52px;height:52px;border-radius:50%;background:var(--dl-gradient-green);display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:700;color:#fff;flex-shrink:0}
+.domain-header h2{font-size:1.4rem;font-weight:700}
+.domain-header h2 em{font-style:italic;color:var(--dl-green);font-weight:700}
+.domain-weight{font-size:.76rem;color:var(--dl-text-secondary);font-weight:400}
+
+/* Controls */
+.expand-controls{display:flex;gap:10px;margin-bottom:18px}
+.expand-btn{font-family:'Open Sans',sans-serif;font-size:.76rem;font-weight:600;padding:5px 14px;border:1.5px solid var(--dl-green);background:transparent;color:var(--dl-green);border-radius:4px;cursor:pointer;transition:all .2s}
+.expand-btn:hover{background:var(--dl-green);color:#fff}
+
+/* Topic Card */
+.topic-card{background:#fff;border-radius:8px;border:1px solid var(--dl-border);margin-bottom:14px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.topic-card-header{padding:13px 18px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;user-select:none;transition:background .15s}
+.topic-card-header:hover{background:#FAFAFA}
+.topic-card-header h3{font-size:.92rem;font-weight:700}
+.chevron{width:18px;height:18px;transition:transform .25s;color:#999;flex-shrink:0}
+.topic-card.open .chevron{transform:rotate(180deg)}
+.topic-card-body{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.topic-card.open .topic-card-body{max-height:20000px}
+.topic-card-inner{padding:4px 18px 18px;font-size:.86rem;color:var(--dl-text-secondary);line-height:1.75}
+.topic-card-inner h4{font-size:.84rem;font-weight:700;color:var(--dl-text-primary);margin:14px 0 5px}
+.topic-card-inner h4:first-child{margin-top:2px}
+.topic-card-inner ul{padding-left:17px;margin:4px 0 8px}
+.topic-card-inner li{margin-bottom:3px}
+.topic-card-inner strong{color:var(--dl-text-primary)}
+
+/* Key Concept Box */
+.key-concept{background:rgba(134,188,37,.06);border-left:3px solid var(--dl-green);padding:10px 14px;margin:10px 0;border-radius:0 6px 6px 0;font-size:.84rem}
+.key-concept strong{color:var(--dl-green)}
+
+/* Warning Box */
+.warn-box{background:rgba(218,41,28,.05);border-left:3px solid #DA291C;padding:10px 14px;margin:10px 0;border-radius:0 6px 6px 0;font-size:.84rem}
+.warn-box strong{color:#DA291C}
+
+/* Blue info box */
+.info-box{background:rgba(0,163,224,.05);border-left:3px solid var(--dl-blue);padding:10px 14px;margin:10px 0;border-radius:0 6px 6px 0;font-size:.84rem}
+.info-box strong{color:var(--dl-blue)}
+
+/* Tables */
+.topic-card-inner table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.82rem}
+.topic-card-inner th{background:var(--dl-dark-gray);color:#fff;padding:8px 12px;text-align:left;font-weight:600;white-space:nowrap}
+.topic-card-inner td{padding:7px 12px;border-bottom:1px solid var(--dl-border);vertical-align:top}
+.topic-card-inner tr:nth-child(even) td{background:#FAFAFA}
+
+/* ── QUIZ SECTION ── */
+.quiz-section{background:#fff;border-radius:8px;border:1px solid var(--dl-border);margin-bottom:14px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.quiz-header{padding:13px 18px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;user-select:none;background:linear-gradient(135deg,rgba(134,188,37,.06),rgba(0,163,224,.04))}
+.quiz-header:hover{background:linear-gradient(135deg,rgba(134,188,37,.1),rgba(0,163,224,.07))}
+.quiz-header h3{font-size:.92rem;font-weight:700;color:var(--dl-green)}
+.quiz-header h3 .q-icon{margin-right:6px}
+.quiz-section>.topic-card-body{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.quiz-section.open>.topic-card-body{max-height:40000px}
+.quiz-section.open .chevron{transform:rotate(180deg)}
+.quiz-inner{padding:8px 18px 22px;font-size:.86rem}
+
+.q-item{margin-bottom:20px;padding-bottom:18px;border-bottom:1px solid #f0f0f0}
+.q-item:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.q-text{font-weight:700;color:var(--dl-text-primary);margin-bottom:8px;font-size:.86rem}
+.q-options label{display:block;padding:6px 12px;margin:3px 0;border-radius:5px;cursor:pointer;transition:background .15s;font-size:.84rem;color:var(--dl-text-secondary);border:1px solid transparent}
+.q-options label:hover{background:#f5f5f5}
+.q-options input[type="radio"]{margin-right:8px;accent-color:var(--dl-green)}
+.q-answer{margin-top:10px;display:none;padding:10px 14px;border-radius:6px;font-size:.83rem;line-height:1.6}
+.q-answer.correct{background:rgba(134,188,37,.08);border-left:3px solid var(--dl-green)}
+.q-answer.wrong{background:rgba(218,41,28,.06);border-left:3px solid #DA291C}
+.q-answer .ans-label{font-weight:700;display:block;margin-bottom:3px}
+.q-answer .ans-label.right{color:var(--dl-green)}
+.q-answer .ans-label.wrong-label{color:#DA291C}
+.check-btn{font-family:'Open Sans',sans-serif;font-size:.78rem;font-weight:600;padding:6px 18px;background:var(--dl-green);color:#fff;border:none;border-radius:4px;cursor:pointer;margin-top:6px;transition:background .2s}
+.check-btn:hover{background:#75A521}
+.score-bar{margin-top:12px;padding:12px 16px;background:var(--dl-dark-gray);color:#E6E6E6;border-radius:6px;font-size:.85rem;display:none}
+.score-bar strong{color:var(--dl-neon-green)}
+
+/* ── Responsive ── */
+@media(max-width:880px){
+  .sidebar{display:none}
+  .main{padding:20px 16px 60px}
+  .hero{padding:28px 16px 24px}
+  .hero h1{font-size:1.5rem}
+  .hero .stats{gap:18px}
+  .domain-header h2{font-size:1.15rem}
+}
+</style>
+</head>
+<body>
+
+<div class="brand-bar"></div>
+
+<div class="hero">
+  <div class="hero-inner">
+    <h1>CISSP <em>Preparation</em> Guide</h1>
+    <p>Comprehensive domain-by-domain study reference covering all 8 CISSP domains with detailed notes, key concepts, exam tips, and practice questions.</p>
+    <div class="stats">
+      <div class="stat"><div class="stat-num">8</div><div class="stat-label">Domains</div></div>
+      <div class="stat"><div class="stat-num">10</div><div class="stat-label">Study Days</div></div>
+      <div class="stat"><div class="stat-num">80</div><div class="stat-label">Practice Qs</div></div>
+      <div class="stat"><div class="stat-num">250</div><div class="stat-label">Exam Qs (CAT)</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="layout">
+<!-- ══════ SIDEBAR ══════ -->
+<nav class="sidebar">
+  <h3>Study Plan</h3>
+  <a href="#domain1">1 — Security &amp; Risk Mgmt <span class="day">D1-2</span></a>
+  <a href="#domain2">2 — Asset Security <span class="day">D3</span></a>
+  <a href="#domain3">3 — Security Architecture <span class="day">D4-5</span></a>
+  <a href="#domain4">4 — Network Security <span class="day">D6-7</span></a>
+  <a href="#domain5">5 — IAM <span class="day">D7</span></a>
+  <a href="#domain6">6 — Assessment &amp; Testing <span class="day">D8</span></a>
+  <a href="#domain7">7 — Security Operations <span class="day">D9</span></a>
+  <a href="#domain8">8 — Software Dev Security <span class="day">D10</span></a>
+  <div class="sep"></div>
+  <h3>Quick Links</h3>
+  <a href="#q1">Quiz — Domain 1</a>
+  <a href="#q2">Quiz — Domain 2</a>
+  <a href="#q3">Quiz — Domain 3</a>
+  <a href="#q4">Quiz — Domain 4</a>
+  <a href="#q5">Quiz — Domain 5</a>
+  <a href="#q6">Quiz — Domain 6</a>
+  <a href="#q7">Quiz — Domain 7</a>
+  <a href="#q8">Quiz — Domain 8</a>
+</nav>
+
+<!-- ══════ MAIN CONTENT ══════ -->
+<main class="main">
+
+<!-- ╔══════════════════════════════════════════════════════════════╗
+     ║  DOMAIN 1 — SECURITY AND RISK MANAGEMENT (~15%)            ║
+     ╚══════════════════════════════════════════════════════════════╝ -->
+<section class="domain-section" id="domain1">
+<div class="domain-header">
+  <div class="domain-num">1</div>
+  <div><h2>Security and <em>Risk</em> Management</h2><span class="domain-weight">~15% of exam · Day 1–2</span></div>
+</div>
+<div class="expand-controls">
+  <button class="expand-btn" onclick="toggleAll(this,'domain1')">Expand All</button>
+</div>
+
+<!-- 1.1 -->
+<div class="topic-card">
+<div class="topic-card-header" onclick="toggleCard(this)"><h3>1.1 — CIA Triad, DAD Triad &amp; Additional Security Concepts</h3><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+<div class="topic-card-body"><div class="topic-card-inner">
+<h4>CIA Triad</h4>
+<ul>
+  <li><strong>Confidentiality</strong> — Preventing unauthorized disclosure of information. Threats: eavesdropping, social engineering, shoulder surfing. Controls: encryption (AES-256, TLS), access controls (RBAC, MAC), data classification, steganography, secure channels.</li>
+  <li><strong>Integrity</strong> — Ensuring data accuracy and trustworthiness; preventing unauthorized modification. Threats: MITM, malware, unauthorized changes. Controls: hashing (SHA-256, SHA-3), digital signatures, version control, checksums, non-repudiation mechanisms, input validation.</li>
+  <li><strong>Availability</strong> — Ensuring timely, reliable access for authorized users. Threats: DDoS, hardware failure, natural disasters. Controls: redundancy (RAID, clustering), backups, failover, load balancing, SLAs, capacity planning.</li>
+</ul>
+<h4>DAD Triad (Opposite)</h4>
+<ul>
+  <li><strong>Disclosure</strong> — Opposite of Confidentiality (unauthorized access to information).</li>
+  <li><strong>Alteration</strong> — Opposite of Integrity (unauthorized modification).</li>
+  <li><strong>Destruction / Denial</strong> — Opposite of Availability (preventing access).</li>
+</ul>
+<h4>Additional Security Concepts</h4>
+<ul>
+  <li><strong>Authenticity</strong> — Verifying the identity of users and the origin of messages.</li>
+  <li><strong>Non-repudiation</strong> — Ensuring a party cannot deny an action (digital signatures provide this).</li>
+  <li><strong>Accountability</strong> — Tracing actions to a specific individual (requires identification, authentication, and auditing/logging).</li>
+  <li><strong>Privacy</strong> — Right of an individual to control their personal information.</li>
+  <li><strong>Safety</strong> — Protecting people and the physical environment from harm.</li>
+</ul>
+<div class="key-concept"><strong>Exam Tip:</strong> The CIA triad is the foundation of ALL security decisions. Every control maps back to one or more of these three goals. If a question is unclear, ask yourself "Does this protect confidentiality, integrity, or availability?"</div>
+</div></div>
+</div>
+
+<!-- 1.2 -->
+<div class="topic-card">
+<div class="topic-card-header" onclick="toggleCard(this)"><h3>1.2 — Security Governance Principles</h3><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+<div class="topic-card-body"><div class="topic-card-inner">
+<h4>Governance vs. Management</h4>
+<ul>
+  <li><strong>Governance</strong> — Strategic direction set by the board/senior leadership. Ensures security aligns with business objectives, evaluates risk appetite, establishes accountability.</li>
+  <li><strong>Management</strong> — Operational execution of governance directives by CISO, security team, and IT staff.</li>
+</ul>
+<h4>Organizational Roles</h4>
+<table>
+  <tr><th>Role</th><th>Responsibility</th></tr>
+  <tr><td>Board of Directors</td><td>Ultimate accountability for security; sets risk appetite; fiduciary duty</td></tr>
+  <tr><td>CEO</td><td>Overall organizational responsibility; delegates to CISO</td></tr>
+  <tr><td>CISO / CSO</td><td>Security strategy, policy, budget, compliance, risk management</td></tr>
+  <tr><td>Data Owner</td><td>Senior management; classifies data; determines access</td></tr>
+  <tr><td>Data Custodian</td><td>IT operations; implements and maintains controls (backups, ACLs)</td></tr>
+  <tr><td>Data Steward</td><td>Ensures data quality, metadata, and governance standards</td></tr>
+  <tr><td>Security Administrator</td><td>Implements security settings, manages user accounts, monitors</td></tr>
+  <tr><td>Auditor</td><td>Independent assessment of security controls and compliance</td></tr>
+</table>
+<h4>Due Care vs. Due Diligence</h4>
+<ul>
+  <li><strong>Due Care</strong> — Doing the right thing; taking reasonable steps (implementing a firewall, security policy).</li>
+  <li><strong>Due Diligence</strong> — Verifying that due care was properly applied; ongoing assessment (audits, pen tests, risk assessments).</li>
+</ul>
+<div class="info-box"><strong>Frameworks:</strong> COBIT (governance focus), NIST CSF (risk-based framework), ISO 27001/27002 (ISMS), ITIL (service management), COSO (internal controls), TOGAF (enterprise architecture).</div>
+</div></div>
+</div>
+
+<!-- 1.3 -->
+<div class="topic-card">
+<div class="topic-card-header" onclick="toggleCard(this)"><h3>1.3 — Compliance, Laws, Regulations &amp; Intellectual Property</h3><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+<div class="topic-card-body"><div class="topic-card-inner">
+<h4>Legal Systems</h4>
+<ul>
+  <li><strong>Civil Law (Code Law)</strong> — Based on written codes/statutes (most of continental Europe, Japan, Latin America).</li>
+  <li><strong>Common Law</strong> — Based on precedent/case law (US, UK, Canada, Australia).</li>
+  <li><strong>Religious Law</strong> — Based on religious texts (Sharia law in some countries).</li>
+  <li><strong>Customary Law</strong> — Based on regional customs and traditions.</li>
+</ul>
+<h4>U.S. Laws &amp; Regulations</h4>
+<table>
+  <tr><th>Law</th><th>Focus</th><th>Key Points</th></tr>
+  <tr><td>HIPAA</td><td>Healthcare</td><td>PHI protection; Privacy Rule + Security Rule; Business Associate Agreements</td></tr>
+  <tr><td>SOX</td><td>Financial</td><td>Public company financial reporting integrity; CEO/CFO personal liability; Section 404</td></tr>
+  <tr><td>GLBA</td><td>Financial</td><td>Financial institutions must protect NPI; Financial Privacy Rule; Safeguards Rule</td></tr>
+  <tr><td>FISMA</td><td>Federal IT</td><td>Federal systems security; NIST standards mandate; ATO process</td></tr>
+  <tr><td>FERPA</td><td>Education</td><td>Student record privacy; parental rights transfer at age 18</td></tr>
+  <tr><td>COPPA</td><td>Children</td><td>Online privacy for children under 13; verifiable parental consent</td></tr>
+  <tr><td>CFAA</td><td>Computer Crime</td><td>Unauthorized access to computers; federal crime statute</td></tr>
+  <tr><td>ECPA</td><td>Communications</td><td>Electronic communications privacy; wiretap restrictions</td></tr>
+  <tr><td>DMCA</td><td>Copyright</td><td>Digital copyright protection; anti-circumvention provisions</td></tr>
+  <tr><td>EEA</td><td>Trade Secrets</td><td>Economic Espionage Act; theft of trade secrets is federal crime</td></tr>
+</table>
+<h4>International Regulations</h4>
+<ul>
+  <li><strong>GDPR (EU)</strong> — 72-hour breach notification; right to erasure ("right to be forgotten"); data portability; consent must be explicit; DPO required; fines up to 4% global revenue or €20M. Lawful bases: consent, contract, legal obligation, vital interests, public task, legitimate interests.</li>
+  <li><strong>PIPEDA (Canada)</strong> — 10 fair information principles; meaningful consent required.</li>
+  <li><strong>LGPD (Brazil)</strong> — Similar to GDPR; covers Brazilian residents' data.</li>
+  <li><strong>POPI Act (South Africa)</strong> — Data protection act; 8 conditions for lawful processing.</li>
+</ul>
+<h4>Intellectual Property</h4>
+<table>
+  <tr><th>Type</th><th>Protects</th><th>Duration</th><th>Registration</th></tr>
+  <tr><td>Copyright</td><td>Expression of ideas (books, code, music)</td><td>Life + 70 years (individual); 95 years (corporate)</td><td>Automatic upon creation</td></tr>
+  <tr><td>Trademark</td><td>Brand identifiers (logos, names, slogans)</td><td>Renewable every 10 years (indefinite)</td><td>Registration recommended</td></tr>
+  <tr><td>Patent</td><td>Inventions / processes</td><td>20 years from filing</td><td>Must file with patent office</td></tr>
+  <tr><td>Trade Secret</td><td>Proprietary business info</td><td>No expiration (if kept secret)</td><td>No registration; must actively protect</td></tr>
+</table>
+<h4>Import/Export Controls</h4>
+<ul>
+  <li><strong>Wassenaar Arrangement</strong> — 42 nations; controls export of dual-use technologies including encryption.</li>
+  <li><strong>ITAR</strong> — International Traffic in Arms Regulations; defense-related items.</li>
+  <li><strong>EAR</strong> — Export Administration Regulations; commercial dual-use items.</li>
+</ul>
+</div></div>
+</div>
+
+<!-- 1.4 -->
+<div class="topic-card">
+<div class="topic-card-header" onclick="toggleCard(this)"><h3>1.4 — Risk Management Framework &amp; Risk Analysis</h3><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+<div class="topic-card-body"><div class="topic-card-inner">
+<h4>Risk Terminology</h4>
+<ul>
+  <li><strong>Asset</strong> — Anything of value (people, data, hardware, reputation, processes).</li>
+  <li><strong>Threat</strong> — Potential cause of an unwanted event (hacker, earthquake, employee error).</li>
+  <li><strong>Threat Agent / Source</strong> — The entity that carries out a threat.</li>
+  <li><strong>Vulnerability</strong> — A weakness that can be exploited by a threat.</li>
+  <li><strong>Risk</strong> — The likelihood that a threat will exploit a vulnerability and cause impact. Risk = Threat × Vulnerability × Impact.</li>
+  <li><strong>Exposure</strong> — The potential loss when a threat exploits a vulnerability.</li>
+  <li><strong>Countermeasure / Safeguard</strong> — A control that reduces risk.</li>
+  <li><strong>Residual Risk</strong> — Risk remaining after controls are applied. Total Risk − Controls = Residual Risk.</li>
+  <li><strong>Risk Appetite</strong> — The amount of risk an organization is willing to accept.</li>
+  <li><strong>Risk Tolerance</strong> — Acceptable variation from risk appetite.</li>
+</ul>
+<h4>NIST Risk Management Framework (SP 800-37)</h4>
+<ul>
+  <li><strong>1. Prepare</strong> — Establish context and priorities.</li>
+  <li><strong>2. Categorize</strong> — Categorize system based on impact (FIPS 199: Low/Moderate/High).</li>
+  <li><strong>3. Select</strong> — Choose appropriate controls from NIST SP 800-53.</li>
+  <li><strong>4. Implement</strong> — Deploy selected controls.</li>
+  <li><strong>5. Assess</strong> — Evaluate control effectiveness.</li>
+  <li><strong>6. Authorize</strong> — Authorize system operation (ATO — Authorization to Operate).</li>
+  <li><strong>7. Monitor</strong> — Continuously monitor for changes and effectiveness.</li>
+</ul>
+<h4>Quantitative Risk Analysis</h4>
+<table>
+  <tr><th>Term</th><th>Formula</th><th>Meaning</th></tr>
+  <tr><td>AV</td><td>—</td><td>Asset Value</td></tr>
+  <tr><td>EF</td><td>—</td><td>Exposure Factor (% of asset lost, 0–100%)</td></tr>
+  <tr><td>SLE</td><td>AV × EF</td><td>Single Loss Expectancy ($ loss per event)</td></tr>
+  <tr><td>ARO</td><td>—</td><td>Annualized Rate of Occurrence (frequency/year)</td></tr>
+  <tr><td>ALE</td><td>SLE × ARO</td><td>Annualized Loss Expectancy ($/year)</td></tr>
+  <tr><td>Cost-Benefit</td><td>ALE(before) − ALE(after) − Cost</td><td>Value of implementing a control</td></tr>
+</table>
+<div class="key-concept"><strong>Example:</strong> Server worth $100,000 (AV). Fire would destroy 60% (EF=0.6). SLE = $60,000. Fire expected once every 10 years (ARO=0.1). ALE = $6,000/year. A suppression system costing $4,000/year that reduces EF to 10% → new ALE = $1,000. Benefit = $6,000 − $1,000 − $4,000 = $1,000 net benefit.</div>
+<h4>Qualitative Risk Analysis</h4>
+<ul>
+  <li>Uses subjective judgment: High/Medium/Low ratings in a risk matrix.</li>
+  <li><strong>Delphi Technique</strong> — Anonymous expert opinions gathered iteratively until consensus.</li>
+  <li><strong>Brainstorming</strong> — Group identification of risks.</li>
+  <li><strong>Scenario Analysis</strong> — Examining specific "what-if" situations.</li>
+  <li><strong>Risk Register</strong> — Document tracking identified risks, owners, likelihood, impact, and treatment.</li>
+</ul>
+<h4>Risk Treatment / Response Options</h4>
+<table>
+  <tr><th>Option</th><th>Action</th><th>Example</th></tr>
+  <tr><td><strong>Mitigate / Reduce</strong></td><td>Implement controls to reduce likelihood or impact</td><td>Install firewall, encrypt data</td></tr>
+  <tr><td><strong>Transfer / Share</strong></td><td>Shift risk to third party</td><td>Buy insurance, outsource to MSP</td></tr>
+  <tr><td><strong>Accept</strong></td><td>Acknowledge and absorb (must be management decision)</td><td>Risk within risk appetite</td></tr>
+  <tr><td><strong>Avoid</strong></td><td>Eliminate the activity causing risk</td><td>Discontinue a risky product line</td></tr>
+  <tr><td><strong>Reject / Ignore</strong></td><td>Deny the risk exists</td><td>NEVER VALID — always wrong on exam</td></tr>
+</table>
+<h4>Control Types</h4>
+<table>
+  <tr><th>By Function</th><th>Description</th><th>Example</th></tr>
+  <tr><td>Preventive</td><td>Stops incident before it occurs</td><td>Firewall, encryption, training</td></tr>
+  <tr><td>Detective</td><td>Identifies incident during or after</td><td>IDS, audit logs, CCTV</td></tr>
+  <tr><td>Corrective</td><td>Fixes damage after incident</td><td>Patching, restoring backups</td></tr>
+  <tr><td>Deterrent</td><td>Discourages potential attackers</td><td>Warning banners, fences, policies</td></tr>
+  <tr><td>Compensating</td><td>Alternative control when primary isn't feasible</td><td>Monitoring when separation of duties isn't possible</td></tr>
+  <tr><td>Recovery</td><td>Restores to normal operations</td><td>DR site, backup restoration</td></tr>
+  <tr><td>Directive</td><td>Mandates behavior</td><td>Policies, regulations, standards</td></tr>
+</table>
+<table>
+  <tr><th>By Implementation</th><th>Examples</th></tr>
+  <tr><td>Administrative / Managerial</td><td>Policies, procedures, training, background checks, risk assessment</td></tr>
+  <tr><td>Technical / Logical</td><td>Firewalls, IDS, encryption, access controls, antivirus</td></tr>
+  <tr><td>Physical / Operational</td><td>Locks, fences, guards, CCTV, mantraps, fire suppression</td></tr>
+</table>
+</div></div>
+</div>
+
+<!-- 1.5 -->
+<div class="topic-card">
+<div class="topic-card-header" onclick="toggleCard(this)"><h3>1.5 — Security Policies, Standards, Baselines, Guidelines &amp; Procedures</h3><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+<div class="topic-card-body"><div class="topic-card-inner">
+<h4>Policy Hierarchy (most to least authoritative)</h4>
+<table>
+  <tr><th>Document</th><th>Mandatory?</th><th>Description</th></tr>
+  <tr><td><strong>Policy</strong></td><td>Yes</td><td>High-level management intent; approved by senior leadership. Types: Regulatory (compliance), Advisory (expected behavior), Informative (general info)</td></tr>
+  <tr><td><strong>Standard</strong></td><td>Yes</td><td>Specific mandatory requirements (e.g., "All passwords must be 14+ characters with MFA")</td></tr>
+  <tr><td><strong>Baseline</strong></td><td>Yes</td><td>Minimum security configuration for a system type (e.g., CIS Benchmarks, DISA STIGs)</td></tr>
+  <tr><td><strong>Guideline</strong></td><td>No</td><td>Recommended best practices (not mandatory but strongly suggested)</td></tr>
+  <tr><td><strong>Procedure</strong></td><td>Yes</td><td>Step-by-step instructions for tasks (e.g., "How to reset a password")</td></tr>
+</table>
+<h4>Personnel Security</h4>
+<ul>
+  <li><strong>Separation of Duties (SoD)</strong> — No single person controls all critical functions. Prevents fraud.</li>
+  <li><strong>Dual Control</strong> — Two people must act together to complete a critical action (e.g., two keys for safe).</li>
+  <li><strong>Job Rotation</strong> — Employees rotate roles; detects fraud, cross-trains staff.</li>
+  <li><strong>Mandatory Vacations</strong> — Force employees to take time off; allows others to detect irregularities.</li>
+  <li><strong>Least Privilege</strong> — Minimum access needed to perform duties.</li>
+  <li><strong>Need-to-Know</strong> — Access requires business justification even with clearance.</li>
+  <li><strong>NDA (Non-Disclosure Agreement)</strong> — Legal contract protecting confidential information.</li>
+  <li><strong>AUP (Acceptable Use Policy)</strong> — Defines acceptable use of organizational resources.</li>
+  <li><strong>Termination Procedures</strong> — Disable access immediately; exit interview; return of assets; escort.</li>
+</ul>
+</div></div>
+</div>
+
+<!-- 1.6 -->
+<div class="topic-card">
+<div class="topic-card-header" onclick="toggleCard(this)"><h3>1.6 — Business Continuity Planning (BCP) &amp; Disaster Recovery</h3><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+<div class="topic-card-body"><div class="topic-card-inner">
+<h4>BCP vs. DRP</h4>
+<ul>
+  <li><strong>BCP</strong> — Focuses on maintaining business operations during a disruption (proactive, strategic).</li>
+  <li><strong>DRP</strong> — Focuses on restoring IT infrastructure and data after a disaster (reactive, tactical).</li>
+  <li>BCP is the umbrella; DRP is a component of BCP.</li>
+</ul>
+<h4>BCP Process (NIST SP 800-34)</h4>
+<ul>
+  <li><strong>1. Project Initiation</strong> — Senior management sponsorship (critical!); define scope; BCP team formation.</li>
+  <li><strong>2. Business Impact Analysis (BIA)</strong> — Identify critical business functions; quantify impact of disruptions; determine recovery priorities.</li>
+  <li><strong>3. Recovery Strategy Development</strong> — Select recovery approaches for each critical function.</li>
+  <li><strong>4. Plan Design &amp; Development</strong> — Document procedures, roles, communication plans.</li>
+  <li><strong>5. Implementation &amp; Testing</strong> — Deploy and test the plan regularly.</li>
+  <li><strong>6. Maintenance</strong> — Update as business changes; annual review minimum.</li>
+</ul>
+<div class="warn-box"><strong>Critical:</strong> Senior management support is the MOST important factor in BCP success. Without it, the plan will lack funding, authority, and organizational commitment. This is a frequently tested concept.</div>
+<h4>BIA Key Metrics</h4>
+<table>
+  <tr><th>Metric</th><th>Definition</th><th>Who Determines?</th></tr>
+  <tr><td><strong>MTD / MAD</strong></td><td>Maximum Tolerable Downtime — longest a function can be down before unacceptable damage</td><td>Management / BIA</td></tr>
+  <tr><td><strong>RTO</strong></td><td>Recovery Time Objective — target time to restore a system/function</td><td>Must be ≤ MTD</td></tr>
+  <tr><td><strong>RPO</strong></td><td>Recovery Point Objective — maximum acceptable data loss (measured in time before disruption)</td><td>Business requirements</td></tr>
+  <tr><td><strong>WRT</strong></td><td>Work Recovery Time — time to verify restored systems and catch up on transactions</td><td>RTO + WRT ≤ MTD</td></tr>
+  <tr><td><strong>MTBF</strong></td><td>Mean Time Between Failures — average uptime between failures</td><td>Hardware reliability</td></tr>
+  <tr><td><strong>MTTR</strong></td><td>Mean Time To Repair — average time to restore after a failure</td><td>Support/engineering</td></tr>
+</table>
+<h4>Test Types (least to most disruptive)</h4>
+<table>
+  <tr><th>Test</th><th>Description</th><th>Disruption</th></tr>
+  <tr><td>Checklist Review</td><td>Distribute plan for review; individuals verify their sections</td><td>None</td></tr>
+  <tr><td>Tabletop Exercise</td><td>Key personnel walk through scenario in a meeting room</td><td>None</td></tr>
+  <tr><td>Walkthrough / Structured</td><td>Team members physically walk through steps</td><td>Minimal</td></tr>
+  <tr><td>Simulation</td><td>Practice response to a specific scenario (no actual failover)</td><td>Low</td></tr>
+  <tr><td>Parallel Test</td><td>Activate recovery site while primary stays running</td><td>Moderate</td></tr>
+  <tr><td>Full Interruption</td><td>Shut down primary; operate from backup site</td><td>High (risky)</td></tr>
+</table>
+</div></div>
+</div>
+
+<!-- 1.7 -->
+<div class="topic-card">
+<div class="topic-card-header" onclick="toggleCard(this)"><h3>1.7 — Threat Modeling, Supply Chain Risk &amp; Security Awareness</h3><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+<div class="topic-card-body"><div class="topic-card-inner">
+<h4>Threat Modeling Methodologies</h4>
+<table>
+  <tr><th>Model</th><th>Focus</th><th>Details</th></tr>
+  <tr><td><strong>STRIDE</strong></td><td>Threat categories</td><td>Spoofing, Tampering, Repudiation, Information Disclosure, DoS, Elevation of Privilege (Microsoft)</td></tr>
+  <tr><td><strong>DREAD</strong></td><td>Risk rating</td><td>Damage, Reproducibility, Exploitability, Affected Users, Discoverability (1-10 each)</td></tr>
+  <tr><td><strong>PASTA</strong></td><td>Risk-centric</td><td>7-stage Process for Attack Simulation and Threat Analysis</td></tr>
+  <tr><td><strong>VAST</strong></td><td>Agile integration</td><td>Visual, Agile, Simple Threat modeling; separate app and infra models</td></tr>
+  <tr><td><strong>Attack Trees</strong></td><td>Goal-oriented</td><td>Tree structure showing ways to achieve an attack goal</td></tr>
+  <tr><td><strong>MITRE ATT&amp;CK</strong></td><td>Tactics/Techniques</td><td>Knowledge base of adversary behavior; maps tactics to techniques</td></tr>
+</table>
+<h4>Supply Chain Risk Management (SCRM)</h4>
+<ul>
+  <li>Assess third-party vendors: SOC 2 reports, questionnaires, on-site audits.</li>
+  <li>SLAs with security requirements; right-to-audit clauses.</li>
+  <li>Hardware/software supply chain integrity: verify firmware, use trusted suppliers, code signing.</li>
+  <li>SBOM (Software Bill of Materials) — inventory of software components.</li>
+  <li>NIST SP 800-161: Supply Chain Risk Management Practices.</li>
+  <li>Fourth-party risk — your vendor's vendors also pose risk.</li>
+</ul>
+<h4>(ISC)² Code of Ethics</h4>
+<ul>
+  <li><strong>Canon I:</strong> Protect society, the common good, necessary public trust, and the infrastructure.</li>
+  <li><strong>Canon II:</strong> Act honorably, honestly, justly, responsibly, and legally.</li>
+  <li><strong>Canon III:</strong> Provide diligent and competent service to principals.</li>
+  <li><strong>Canon IV:</strong> Advance and protect the profession.</li>
+</ul>
+<div class="key-concept"><strong>Priority Order:</strong> If canons conflict, they are prioritized I → II → III → IV. Society always comes first, then honesty, then your employer, then the profession.</div>
+<h4>Security Awareness &amp; Training</h4>
+<ul>
+  <li><strong>Awareness</strong> — For everyone; "what" to be aware of (phishing, passwords, physical security).</li>
+  <li><strong>Training</strong> — Role-based; "how" to perform security tasks (admins, developers, incident responders).</li>
+  <li><strong>Education</strong> — Career development; "why" — deep understanding (CISSP, CISM, degrees).</li>
+  <li>Social engineering defenses: phishing simulations, vishing awareness, tailgating prevention, pretexting recognition.</li>
+  <li>Metrics: phishing click rates, incident reporting rates, policy acknowledgment rates, training completion.</li>
+</ul>
+</div></div>
+</div>
+
+<!-- DOMAIN 1 QUIZ -->
+<div class="quiz-section" id="q1">
+<div class="quiz-header" onclick="toggleCard(this)"><h3><span class="q-icon">📝</span> Domain 1 — Practice Questions (10)</h3><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+<div class="topic-card-body"><div class="quiz-inner" id="quiz1">
+
+<div class="q-item" data-correct="C">
+<div class="q-text">Q1. A company's web server was taken offline by a DDoS attack. Which element of the CIA triad was primarily affected?</div>
+<div class="q-options">
+<label><input type="radio" name="d1q1" value="A"> A. Confidentiality</label>
+<label><input type="radio" name="d1q1" value="B"> B. Integrity</label>
+<label><input type="radio" name="d1q1" value="C"> C. Availability</label>
+<label><input type="radio" name="d1q1" value="D"> D. Non-repudiation</label>
+</div>
+<button class="check-btn" onclick="checkAnswer(this)">Check Answer</button>
+<div class="q-answer"><span class="ans-label"></span>Availability is affected because authorized users cannot access the web server. DDoS attacks target availability by overwhelming system resources.</div>
+</div>
+
+<div class="q-item" data-correct="B">
+<div class="q-text">Q2. What is the MOST critical factor for the success of a Business Continuity Plan?</div>
+<div class="q-options">
+<label><input type="radio" name="d1q2" value="A"> A. Regular testing</label>
+<label><input type="radio" name="d1q2" value="B"> B. Senior management support</label>
+<label><input type="radio" name="d1q2" value="C"> C. Comprehensive documentation</label>
+<label><input type="radio" name="d1q2" value="D"> D. Employee awareness training</label>
+</div>
+<button class="check-btn" onclick="checkAnswer(this)">Check Answer</button>
+<div class="q-answer"><span class="ans-label"></span>Senior management support is the most critical success factor for BCP. Without executive sponsorship, the plan will lack funding, authority, and organizational buy-in.</div>
+</div>
+
+<div class="q-item" data-correct="D">
+<div class="q-text">Q3. An asset valued at $500,000 has an exposure factor of 40% and the threat occurs twice per year. What is the ALE?</div>
+<div class="q-options">
+<label><input type="radio" name="d1q3" value="A"> A. $200,000</label>
+<label><input type="radio" name="d1q3" value="B"> B. $100,000</label>
+<label><input type="radio" name="d1q3" value="C"> C. $250,000</label>
+<label><input type="radio" name="d1q3" value="D"> D. $400,000</label>
+</div>
+<button class="check-btn" onclick="checkAnswer(this)">Check Answer</button>
+<div class="q-answer"><span class="ans-label"></span>SLE = AV × EF = $500,000 × 0.40 = $200,000. ALE = SLE × ARO = $200,000 × 2 = $400,000.</div>
+</div>
+
+<div class="q-item" data-correct="A">
+<div class="q-text">Q4. Which (ISC)² Code of Ethics canon takes the HIGHEST priority?</div>
+<div class="q-options">
+<label><input type="radio" name="d1q4" value="A"> A. Protect society, the common good, necessary public trust, and the infrastructure</label>
+<label><input type="radio" name="d1q4" value="B"> B. Act honorably, honestly, justly, responsibly, and legally</label>
+<label><input type="radio" name="d1q4" value="C"> C. Provide diligent and competent service to principals</label>
+<label><input type="radio" name="d1q4" value="D"> D. Advance and protect the profession</label>
+</div>
+<button class="check-btn" onclick="checkAnswer(this)">Check Answer</button>
+<div class="q-answer"><span class="ans-label"></span>Canon I — protecting society — always takes priority. If there's a conflict between protecting society and serving your employer (Canon III), society wins.</div>
+</div>
+
+<div class="q-item" data-correct="C">
+<div class="q-text">Q5. Which risk response involves eliminating the activity that introduces the risk?</div>
+<div class="q-options">
+<label><input type="radio" name="d1q5" value="A"> A. Risk mitigation</label>
+<label><input type="radio" name="d1q5" value="B"> B. Risk transfer</label>
+<label><input type="radio" name="d1q5" value="C"> C. Risk avoidance</label>
+<label><input type="radio" name="d1q5" value="D"> D. Risk acceptance</label>
+</div>
+<button class="check-btn" onclick="checkAnswer(this)">Check Answer</button>
+<div class="q-answer"><span class="ans-label"></span>Risk avoidance eliminates the activity or technology that causes the risk entirely, such as deciding not to collect a certain type of sensitive data.</div>
+</div>
+
+<div class="q-item" data-correct="B">
+<div class="q-text">Q6. Under GDPR, a data breach must be reported to the supervisory authority within what timeframe?</div>
+<div class="q-options">
+<label><input type="radio" name="d1q6" value="A"> A. 24 hours</label>
+<label><input type="radio" name="d1q6" value="B"> B. 72 hours</label>
+<label><input type="radio" name="d1q6" value="C"> C. 7 days</label>
+<label><input type="radio" name="d1q6" value="D"> D. 30 days</label>
+</div>
+<button class="check-btn" onclick="checkAnswer(this)">Check Answer</button>
+<div class="q-answer"><span class="ans-label"></span>GDPR requires notification to the supervisory authority within 72 hours of becoming aware of a personal data breach, unless the breach is unlikely to result in a risk to rights and freedoms.</div>
+</div>
+
+<div class="q-item" data-correct="D">
+<div class="q-text">Q7. Which type of control is an example of a "compensating" control?</div>
+<div class="q-options">
+<label><input type="radio" name="d1q7" value="A"> A. A firewall blocking unauthorized traffic</label>
+<label><input type="radio" name="d1q7" value="B"> B. An IDS alerting on suspicious activity</label>
+<label><input type="radio" name="d1q7" value="C"> C. A security policy requiring strong passwords</label>
+<label><input type="radio" name="d1q7" value="D"> D. Enhanced monitoring when separation of duties is not feasible</label>
+</div>
+<button class="check-btn" onclick="checkAnswer(this)">Check Answer</button>
+<div class="q-answer"><span class="ans-label"></span>A compensating control is an alternative measure used when the primary control is not feasible. Enhanced monitoring compensates for the inability to implement separation of duties.</div>
+</div>
+
+<div class="q-item" data-correct="A">
+<div class="q-text">Q8. What type of intellectual property protection would apply to a company's proprietary algorithm for data analysis?</div>
+<div class="q-options">
+<label><input type="radio" name="d1q8" value="A"> A. Trade secret</label>
+<label><input type="radio" name="d1q8" value="B"> B. Copyright</label>
+<label><input type="radio" name="d1q8" value="C"> C. Trademark</label>
+<label><input type="radio" name="d1q8" value="D"> D. Patent</label>
+</div>
+<button class="check-btn" onclick="checkAnswer(this)">Check Answer</button>
+<div class="q-answer"><span class="ans-label"></span>A proprietary algorithm kept confidential is best protected as a trade secret. While a patent could also apply, trade secret protection lasts indefinitely (as long as secrecy is maintained) and doesn't require public disclosure. The answer depends on context — if the company keeps it secret, trade secret is the best answer.</div>
+</div>
+
+<div class="q-item" data-correct="C">
+<div class="q-text">Q9. In the Delphi technique, what is the key characteristic?</div>
+<div class="q-options">
+<label><input type="radio" name="d1q9" value="A"> A. Open group discussion among all participants</label>
+<label><input type="radio" name="d1q9" value="B"> B. Voting by majority rule</label>
+<label><input type="radio" name="d1q9" value="C"> C. Anonymous feedback gathered iteratively</label>
+<label><input type="radio" name="d1q9" value="D"> D. Single expert provides final assessment</label>
+</div>
+<button class="check-btn" onclick="checkAnswer(this)">Check Answer</button>
+<div class="q-answer"><span class="ans-label"></span>The Delphi technique uses anonymous expert feedback collected over multiple rounds until consensus is reached, preventing groupthink and dominance by strong personalities.</div>
+</div>
+
+<div class="q-item" data-correct="B">
+<div class="q-text">Q10. Which BCP test type involves activating the recovery site while the primary site remains operational?</div>
+<div class="q-options">
+<label><input type="radio" name="d1q10" value="A"> A. Simulation test</label>
+<label><input type="radio" name="d1q10" value="B"> B. Parallel test</label>
+<label><input type="radio" name="d1q10" value="C"> C. Full interruption test</label>
+<label><input type="radio" name="d1q10" value="D"> D. Tabletop exercise</label>
+</div>
+<button class="check-btn" onclick="checkAnswer(this)">Check Answer</button>
+<div class="q-answer"><span class="ans-label"></span>A parallel test activates the recovery site and processes data in parallel with the primary site, validating recovery capability without risking production operations.</div>
+</div>
+
+<div class="score-bar" id="score-quiz1"></div>
+<button class="check-btn" style="margin-top:14px" onclick="scoreQuiz('quiz1','score-quiz1',10)">Score All — Domain 1</button>
+</div></div>
+</div>
+</section>
+
+
+<!-- ╔══════════════════════════════════════════════════════════════╗
+     ║  DOMAIN 2 — ASSET SECURITY (~10%)                          ║
+     ╚══════════════════════════════════════════════════════════════╝ -->
+<section class="domain-section" id="domain2">
+<div class="domain-header">
+  <div class="domain-num">2</div>
+  <div><h2>Asset <em>Security</em></h2><span class="domain-weight">~10% of exam · Day 3</span></div>
+</div>
+<div class="expand-controls"><button class="expand-btn" onclick="toggleAll(this,'domain2')">Expand All</button></div>
+
+<div class="topic-card">
+<div class="topic-card-header" onclick="toggleCard(this)"><h3>2.1 — Data Classification, Categorization &amp; Ownership</h3><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+<div class="topic-card-body"><div class="topic-card-inner">
+<h4>Classification Levels</h4>
+<table>
+  <tr><th>Government (Military)</th><th>Commercial / Private</th><th>Sensitivity</th></tr>
+  <tr><td>Top Secret</td><td>Confidential / Proprietary</td><td>Highest — grave damage</td></tr>
+  <tr><td>Secret</td><td>Private</td><td>Serious damage</td></tr>
+  <tr><td>Confidential</td><td>Sensitive</td><td>Damage</td></tr>
+  <tr><td>Unclassified</td><td>Public</td><td>No damage expected</td></tr>
+</table>
+<h4>Data Roles (Detailed)</h4>
+<ul>
+  <li><strong>Data Owner</strong> — Senior/executive management. Accountable for data classification, determining who can access, approving access requests, ensuring appropriate protection. They OWN the liability.</li>
+  <li><strong>Data Custodian</strong> — IT operations. Implements controls defined by the owner: backups, encryption, access permissions, patching. Day-to-day maintenance.</li>
+  <li><strong>Data Steward</strong> — Ensures data quality, accuracy, metadata standards, and compliance with governance rules.</li>
+  <li><strong>Data Controller</strong> (GDPR) — Organization that determines WHY and HOW personal data is processed.</li>
+  <li><strong>Data Processor</strong> (GDPR) — Third party that processes data on behalf of the controller (e.g., cloud provider, payroll company).</li>
+  <li><strong>Data Subject</strong> — The individual whose personal data is being collected/processed.</li>
+  <li><strong>System Owner</strong> — Responsible for the overall system (hardware + software) that processes data.</li>
+</ul>
+<div class="key-concept"><strong>Exam Tip:</strong> The Data OWNER determines classification. The Data CUSTODIAN implements protection. The owner is always from management (not IT).</div>
+<h4>Asset Classification Process</h4>
+<ul>
+  <li>1. Identify assets → 2. Classify based on sensitivity/value → 3. Label/mark → 4. Handle per classification → 5. Declassify/destroy when appropriate.</li>
+  <li>Classification should be based on the HIGHEST sensitivity of any data element within the asset.</li>
+</ul>
+</div></div>
+</div>
+
+<div class="topic-card">
+<div class="topic-card-header" onclick="toggleCard(this)"><h3>2.2 — Data States, Lifecycle &amp; Handling</h3><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+<div class="topic-card-body"><div class="topic-card-inner">
+<h4>Three States of Data</h4>
+<table>
+  <tr><th>State</th><th>Description</th><th>Protection Controls</th></tr>
+  <tr><td><strong>Data at Rest</strong></td><td>Stored on disk, tape, cloud storage, database</td><td>Full-disk encryption (BitLocker, LUKS), database TDE, file-level encryption, access controls</td></tr>
+  <tr><td><strong>Data in Transit</strong></td><td>Moving across networks (LAN, WAN, internet)</td><td>TLS 1.3, IPSec VPN, SSH, SFTP, HTTPS, WPA3</td></tr>
+  <tr><td><strong>Data in Use</strong></td><td>Being processed in memory/CPU</td><td>Process isolation, memory encryption, Intel SGX/TDX, homomorphic encryption, secure enclaves</td></tr>
+</table>
+<h4>Data Lifecycle</h4>
+<ul>
+  <li><strong>Create / Collect</strong> — Classify at creation; apply labels; determine ownership.</li>
+  <li><strong>Store</strong> — Encrypt; access controls; backups; physical security.</li>
+  <li><strong>Use</strong> — Process isolation; least privilege; monitoring.</li>
+  <li><strong>Share / Transfer</strong> — Encryption in transit; DLP; data sharing agreements.</li>
+  <li><strong>Archive</strong> — Long-term storage; integrity verification; retention policies; encryption.</li>
+  <li><strong>Destroy</strong> — Proper sanitization based on classification level.</li>
+</ul>
+<h4>Data Destruction &amp; Remanence</h4>
+<table>
+  <tr><th>Method</th><th>Description</th><th>Use Case</th></tr>
+  <tr><td>Clearing</td><td>Overwriting with patterns (DoD 5220.22-M: 7 passes)</td><td>Internal reuse of media</td></tr>
+  <tr><td>Purging / Sanitizing</td><td>Degaussing (magnetic fields), crypto-erasure</td><td>Media leaving organization</td></tr>
+  <tr><td>Destruction</td><td>Physical: shredding, incineration, pulverizing, dissolving</td><td>Highest-classified media; end of life</td></tr>
+</table>
+<div class="key-concept"><strong>Crypto-shredding:</strong> Destroy the encryption keys to render encrypted data permanently unrecoverable. Especially effective in cloud environments where physical destruction isn't possible.</div>
+<div class="info-box"><strong>Data Remanence</strong> — Residual data remaining on media after deletion. Simply deleting files or formatting doesn't remove data — it only removes the pointer. Proper sanitization is required.</div>
+</div></div>
+</div>
+
+<div class="topic-card">
+<div class="topic-card-header" onclick="toggleCard(this)"><h3>2.3 — Privacy Protection &amp; Data Loss Prevention</h3><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+<div class="topic-card-body"><div class="topic-card-inner">
+<h4>OECD Privacy Principles (Foundation for GDPR, PIPEDA, etc.)</h4>
+<ul>
+  <li><strong>Collection Limitation</strong> — Collect only necessary data; obtain consent.</li>
+  <li><strong>Data Quality</strong> — Keep data accurate, complete, and up-to-date.</li>
+  <li><strong>Purpose Specification</strong> — State the purpose at time of collection.</li>
+  <li><strong>Use Limitation</strong> — Use data only for stated purpose.</li>
+  <li><strong>Security Safeguards</strong> — Protect data with reasonable security measures.</li>
+  <li><strong>Openness</strong> — Be transparent about data practices.</li>
+  <li><strong>Individual Participation</strong> — Allow individuals to access and correct their data.</li>
+  <li><strong>Accountability</strong> — Data controller is accountable for compliance.</li>
+</ul>
+<h4>De-identification Techniques</h4>
+<table>
+  <tr><th>Technique</th><th>Description</th><th>Reversible?</th></tr>
+  <tr><td><strong>Anonymization</strong></td><td>Irreversibly removes all PII; cannot re-identify</td><td>No</td></tr>
+  <tr><td><strong>Pseudonymization</strong></td><td>Replaces identifiers with pseudonyms; reversible with key</td><td>Yes (with key)</td></tr>
+  <tr><td><strong>Tokenization</strong></td><td>Replaces sensitive data with non-sensitive tokens; mapping in secure vault</td><td>Yes (with vault)</td></tr>
+  <tr><td><strong>Data Masking</strong></td><td>Obscures data (e.g., XXX-XX-1234); static or dynamic</td><td>No (static) / Yes (dynamic)</td></tr>
+  <tr><td><strong>Generalization</strong></td><td>Reduces precision (exact age → age range)</td><td>No</td></tr>
+  <tr><td><strong>Perturbation</strong></td><td>Adds noise/random changes to data</td><td>No</td></tr>
+</table>
+<h4>Data Loss Prevention (DLP)</h4>
+<ul>
+  <li><strong>Network DLP</strong> — Monitors data in transit across the network (email, web, FTP).</li>
+  <li><strong>Endpoint DLP</strong> — Monitors data on endpoints (USB, clipboard, print, local save).</li>
+  <li><strong>Cloud DLP</strong> — Monitors data in cloud storage and SaaS applications.</li>
+  <li>Detection methods: content inspection (regex, keywords), context-aware (who, where, when), exact data matching, fingerprinting.</li>
+  <li>Actions: alert, block, quarantine, encrypt, watermark.</li>
+</ul>
+<h4>Data Retention &amp; Scoping</h4>
+<ul>
+  <li>Retention policies define how long data must be kept (regulatory requirements vary by industry).</li>
+  <li><strong>Scoping</strong> — Determining which controls apply to a specific system or data set.</li>
+  <li><strong>Tailoring</strong> — Customizing baseline controls to fit organizational needs.</li>
+  <li><strong>NIST SP 800-53</strong> — Catalog of security controls for federal systems.</li>
+</ul>
+</div></div>
+</div>
+
+<!-- DOMAIN 2 QUIZ -->
+<div class="quiz-section" id="q2">
+<div class="quiz-header" onclick="toggleCard(this)"><h3><span class="q-icon">📝</span> Domain 2 — Practice Questions (10)</h3><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+<div class="topic-card-body"><div class="quiz-inner" id="quiz2">
+
+<div class="q-item" data-correct="B">
+<div class="q-text">Q1. Who is ultimately responsible for determining the classification of data?</div>
+<div class="q-options">
+<label><input type="radio" name="d2q1" value="A"> A. Data Custodian</label>
+<label><input type="radio" name="d2q1" value="B"> B. Data Owner</label>
+<label><input type="radio" name="d2q1" value="C"> C. CISO</label>
+<label><input type="radio" name="d2q1" value="D"> D. System Administrator</label>
+</div>
+<button class="check-btn" onclick="checkAnswer(this)">Check Answer</button>
+<div class="q-answer"><span class="ans-label"></span>The Data Owner (senior management) determines classification. The custodian implements the controls, but classification is an ownership decision.</div>
+</div>
+
+<div class="q-item" data-correct="C">
+<div class="q-text">Q2. Which data destruction method is MOST appropriate for destroying classified data on magnetic hard drives?</div>
+<div class="q-options">
+<label><input type="radio" name="d2q2" value="A"> A. Reformatting the drive</label>
+<label><input type="radio" name="d2q2" value="B"> B. Deleting all files</label>
+<label><input type="radio" name="d2q2" value="C"> C. Degaussing</label>
+<label><input type="radio" name="d2q2" value="D"> D. Defragmenting</label>
+</div>
+<button class="check-btn" onclick="checkAnswer(this)">Check Answer</button>
+<div class="q-answer"><span class="ans-label"></span>Degaussing uses a strong magnetic field to destroy data on magnetic media. Reformatting and deleting only remove pointers, not actual data. Defragmenting reorganizes data, doesn't destroy it.</div>
+</div>
+
+<div class="q-item" data-correct="A">
+<div class="q-text">Q3. An organization replaces customer SSNs with random values stored in a secure vault. This technique is called:</div>
+<div class="q-options">
+<label><input type="radio" name="d2q3" value="A"> A. Tokenization</label>
+<label><input type="radio" name="d2q3" value="B"> B. Anonymization</label>
+<label><input type="radio" name="d2q3" value="C"> C. Data masking</label>
+<label><input type="radio" name="d2q3" value="D"> D. Encryption</label>
+</div>
+<button class="check-btn" onclick="checkAnswer(this)">Check Answer</button>
+<div class="q-answer"><span class="ans-label"></span>Tokenization replaces sensitive data with non-sensitive tokens. A secure vault maintains the mapping, allowing de-tokenization when needed.</div>
+</div>
+
+<div class="q-item" data-correct="D">
+<div class="q-text">Q4. Which of the following protects data being processed in memory?</div>
+<div class="q-options">
+<label><input type="radio" name="d2q4" value="A"> A. TLS encryption</label>
+<label><input type="radio" name="d2q4" value="B"> B. Full-disk encryption</label>
+<label><input type="radio" name="d2q4" value="C"> C. IPSec VPN</label>
+<label><input type="radio" name="d2q4" value="D"> D. Secure enclaves (Intel SGX)</label>
+</div>
+<button class="check-btn" onclick="checkAnswer(this)">Check Answer</button>
+<div class="q-answer"><span class="ans-label"></span>Secure enclaves like Intel SGX protect data in use (being processed in memory). TLS protects data in transit, and full-disk encryption protects data at rest.</div>
+</div>
+
+<div class="q-item" data-correct="B">
+<div class="q-text">Q5. Under GDPR, an organization that determines the purpose and means of processing personal data is called a:</div>
+<div class="q-options">
+<label><input type="radio" name="d2q5" value="A"> A. Data Processor</label>
+<label><input type="radio" name="d2q5" value="B"> B. Data Controller</label>
+<label><input type="radio" name="d2q5" value="C"> C. Data Steward</label>
+<label><input type="radio" name="d2q5" value="D"> D. Data Custodian</label>
+</div>
+<button class="check-btn" onclick="checkAnswer(this)">Check Answer</button>
+<div class="q-answer"><span class="ans-label"></span>The Data Controller determines the purpose and means of processing personal data under GDPR. The Data Processor processes data on behalf of the controller.</div>
+</div>
+
+<div class="q-item" data-correct="C">
+<div class="q-text">Q6. Destroying encryption keys to make encrypted data unrecoverable is known as:</div>
+<div class="q-options">
+<label><input type="radio" name="d2q6" value="A"> A. Degaussing</label>
+<label><input type="radio" name="d2q6" value="B"> B. Data purging</label>
+<label><input type="radio" name="d2q6" value="C"> C. Crypto-shredding</label>
+<label><input type="radio" name="d2q6" value="D"> D. Data masking</label>
+</div>
+<button class="check-btn" onclick="checkAnswer(this)">Check Answer</button>
+<div class="q-answer"><span class="ans-label"></span>Crypto-shredding (cryptographic erasure) destroys encryption keys, making encrypted data permanently unrecoverable without needing to physically destroy the media.</div>
+</div>
+
+<div class="q-item" data-correct="A">
+<div class="q-text">Q7. Which DLP deployment monitors data being copied to USB drives?</div>
+<div class="q-options">
+<label><input type="radio" name="d2q7" value="A"> A. Endpoint DLP</label>
+<label><input type="radio" name="d2q7" value="B"> B. Network DLP</label>
+<label><input type="radio" name="d2q7" value="C"> C. Cloud DLP</label>
+<label><input type="radio" name="d2q7" value="D"> D. Database DLP</label>
+</div>
+<button class="check-btn" onclick="checkAnswer(this)">Check Answer</button>
+<div class="q-answer"><span class="ans-label"></span>Endpoint DLP runs on user devices and monitors local actions like copying to USB, printing, and screen captures.</div>
+</div>
+
+<div class="q-item" data-correct="D">
+<div class="q-text">Q8. A document contains both Secret and Unclassified sections. How should the overall document be classified?</div>
+<div class="q-options">
+<label><input type="radio" name="d2q8" value="A"> A. Unclassified</label>
+<label><input type="radio" name="d2q8" value="B"> B. Confidential</label>
+<label><input type="radio" name="d2q8" value="C"> C. Mixed classification</label>
+<label><input type="radio" name="d2q8" value="D"> D. Secret</label>
+</div>
+<button class="check-btn" onclick="checkAnswer(this)">Check Answer</button>
+<div class="q-answer"><span class="ans-label"></span>A document is classified at the HIGHEST level of any data it contains. Since it contains Secret data, the entire document must be treated as Secret.</div>
+</div>
+
+<div class="q-item" data-correct="B">
+<div class="q-text">Q9. Which OECD privacy principle requires that data only be used for the purpose stated at the time of collection?</div>
+<div class="q-options">
+<label><input type="radio" name="d2q9" value="A"> A. Collection Limitation</label>
+<label><input type="radio" name="d2q9" value="B"> B. Use Limitation</label>
+<label><input type="radio" name="d2q9" value="C"> C. Purpose Specification</label>
+<label><input type="radio" name="d2q9" value="D"> D. Accountability</label>
+</div>
+<button class="check-btn" onclick="checkAnswer(this)">Check Answer</button>
+<div class="q-answer"><span class="ans-label"></span>Use Limitation states that data should only be used for the purpose specified at collection. Purpose Specification requires stating the purpose, while Use Limitation enforces adherence to it.</div>
+</div>
+
+<div class="q-item" data-correct="C">
+<div class="q-text">Q10. Data remanence is BEST described as:</div>
+<div class="q-options">
+<label><input type="radio" name="d2q10" value="A"> A. Data that has been properly encrypted</label>
+<label><input type="radio" name="d2q10" value="B"> B. Backup copies stored offsite</label>
+<label><input type="radio" name="d2q10" value="C"> C. Residual data remaining on media after attempted deletion</label>
+<label><input type="radio" name="d2q10" value="D"> D. Data stored in volatile memory</label>
+</div>
+<button class="check-btn" onclick="checkAnswer(this)">Check Answer</button>
+<div class="q-answer"><span class="ans-label"></span>Data remanence is residual data that persists on storage media even after deletion or formatting. Proper sanitization (clearing, purging, or destruction) is needed to address it.</div>
+</div>
+
+<div class="score-bar" id="score-quiz2"></div>
+<button class="check-btn" style="margin-top:14px" onclick="scoreQuiz('quiz2','score-quiz2',10)">Score All — Domain 2</button>
+</div></div>
+</div>
+</section>
+
+
+<!-- ╔══════════════════════════════════════════════════════════════╗
+     ║  DOMAIN 3 — SECURITY ARCHITECTURE & ENGINEERING (~13%)     ║
+     ╚══════════════════════════════════════════════════════════════╝ -->
+<section class="domain-section" id="domain3">
+<div class="domain-header">
+  <div class="domain-num">3</div>
+  <div><h2>Security Architecture and <em>Engineering</em></h2><span class="domain-weight">~13% of exam · Day 4–5</span></div>
+</div>
+<div class="expand-controls"><button class="expand-btn" onclick="toggleAll(this,'domain3')">Expand All</button></div>
+
+<div class="topic-card">
+<div class="topic-card-header" onclick="toggleCard(this)"><h3>3.1 — Security Models (Bell-LaPadula, Biba, Clark-Wilson &amp; Others)</h3><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+<div class="topic-card-body"><div class="topic-card-inner">
+<table>
+  <tr><th>Model</th><th>Focus</th><th>Key Rules</th><th>Mnemonic</th></tr>
+  <tr><td><strong>Bell-LaPadula</strong></td><td>Confidentiality</td><td>Simple: No Read Up. Star(*): No Write Down. Strong Star: Read/Write only at own level.</td><td>"BLP = don't Look UP, don't write DOWN"</td></tr>
+  <tr><td><strong>Biba</strong></td><td>Integrity</td><td>Simple: No Read Down. Star(*): No Write Up. Invocation: No call to higher integrity.</td><td>"BIBA = don't read DOWN, don't write UP" (opposite of BLP)</td></tr>
+  <tr><td><strong>Clark-Wilson</strong></td><td>Integrity (commercial)</td><td>Well-formed transactions through access triple: Subject → Program(TP) → Object(CDI). IVPs verify integrity. Separation of duties enforced.</td><td>"Clark-Wilson = Commercial integrity with middleman"</td></tr>
+  <tr><td><strong>Brewer-Nash</strong></td><td>Conflict of Interest</td><td>Chinese Wall model; dynamically prevents access to conflicting data sets</td><td>"Consultant can't see both Coke and Pepsi"</td></tr>
+  <tr><td><strong>Graham-Denning</strong></td><td>Access Control</td><td>8 primitive rules for creating/deleting objects and subjects, granting/revoking access</td><td>—</td></tr>
+  <tr><td><strong>Harrison-Ruzzo-Ullman (HRU)</strong></td><td>Access Control</td><td>Extension of Graham-Denning; formal access rights model; undecidability of safety</td><td>—</td></tr>
+  <tr><td><strong>Lipner</strong></td><td>Confidentiality + Integrity</td><td>Combines Bell-LaPadula and Biba in a practical implementation</td><td>—</td></tr>
+  <tr><td><strong>Take-Grant</strong></td><td>Access Rights</td><td>Graph-based model; Take, Grant, Create, Remove operations</td><td>—</td></tr>
+</table>
+<div class="key-concept"><strong>Exam Tip:</strong> Bell-LaPadula enforces CONFIDENTIALITY (military classification, "read down/write up"). Biba enforces INTEGRITY (exact opposite: "read up/write down"). Clark-Wilson is for COMMERCIAL integrity using well-formed transactions and separation of duties.</div>
+</div></div>
+</div>
+
+<div class="topic-card">
+<div class="topic-card-header" onclick="toggleCard(this)"><h3>3.2 — System Architecture: TCB, Reference Monitor, Protection Rings</h3><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+<div class="topic-card-body"><div class="topic-card-inner">
+<h4>Trusted Computing Base (TCB)</h4>
+<ul>
+  <li>The totality of hardware, firmware, and software that enforces the security policy.</li>
+  <li>Everything inside the TCB is trusted; everything outside is untrusted.</li>
+  <li><strong>Security Perimeter</strong> — The boundary between the TCB and the rest of the system.</li>
+</ul>
+<h4>Reference Monitor &amp; Security Kernel</h4>
+<ul>
+  <li><strong>Reference Monitor</strong> — Abstract concept; mediates all access between subjects and objects.</li>
+  <li><strong>Security Kernel</strong> — Hardware/software/firmware implementation of the reference monitor.</li>
+  <li>Must be: <strong>Always invoked</strong> (complete mediation), <strong>Tamperproof</strong> (cannot be bypassed), <strong>Verifiable</strong> (small enough to be formally proven).</li>
+</ul>
+<h4>CPU Protection Rings</h4>
+<table>
+  <tr><th>Ring</th><th>Level</th><th>Components</th></tr>
+  <tr><td>Ring 0</td><td>Highest privilege (Kernel mode)</td><td>OS kernel, security kernel</td></tr>
+  <tr><td>Ring 1</td><td>OS services</td><td>OS components, device drivers</td></tr>
+  <tr><td>Ring 2</td><td>I/O drivers</td><td>Device drivers, utilities</td></tr>
+  <tr><td>Ring 3</td><td>Lowest privilege (User mode)</td><td>User applications, processes</td></tr>
+</table>
+<h4>Processor Modes</h4>
+<ul>
+  <li><strong>Supervisor / Privileged Mode</strong> (Ring 0) — Full access to hardware; executes privileged instructions.</li>
+  <li><strong>User Mode</strong> (Ring 3) — Limited access; must request services from kernel via system calls.</li>
+</ul>
+<h4>Security Architecture Concepts</h4>
+<ul>
+  <li><strong>Defense in Depth</strong> — Multiple layers of security controls (layered defense).</li>
+  <li><strong>Least Privilege</strong> — Subjects receive minimum necessary permissions.</li>
+  <li><strong>Separation of Duties</strong> — Critical tasks split among multiple individuals.</li>
+  <li><strong>Fail-Secure / Fail-Safe</strong> — System defaults to secure state on failure (denies access).</li>
+  <li><strong>Fail-Open</strong> — System allows access on failure (e.g., fire doors that unlock).</li>
+  <li><strong>Zero Trust Architecture</strong> — "Never trust, always verify"; verify every access request regardless of location.</li>
+</ul>
+</div></div>
+</div>
+
+<div class="topic-card">
+<div class="topic-card-header" onclick="toggleCard(this)"><h3>3.3 — Cryptography: Symmetric, Asymmetric, Hashing &amp; PKI</h3><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+<div class="topic-card-body"><div class="topic-card-inner">
+<h4>Symmetric Encryption (Shared Secret Key)</h4>
+<ul>
+  <li>Same key encrypts and decrypts; fast; key distribution challenge.</li>
+  <li>Key count for n users = n(n−1)/2.</li>
+</ul>
+<table>
+  <tr><th>Algorithm</th><th>Key Size</th><th>Type</th><th>Status</th></tr>
+  <tr><td>AES</td><td>128/192/256 bit</td><td>Block (128-bit blocks)</td><td>Current standard (NIST)</td></tr>
+  <tr><td>DES</td><td>56 bit</td><td>Block (64-bit blocks)</td><td>Deprecated — easily broken</td></tr>
+  <tr><td>3DES</td><td>112/168 bit</td><td>Block (64-bit blocks)</td><td>Deprecated — slow</td></tr>
+  <tr><td>Blowfish</td><td>32-448 bit</td><td>Block (64-bit blocks)</td><td>Legacy; replaced by Twofish</td></tr>
+  <tr><td>Twofish</td><td>128/192/256 bit</td><td>Block (128-bit blocks)</td><td>AES finalist</td></tr>
+  <tr><td>RC4</td><td>40-2048 bit</td><td>Stream</td><td>Deprecated — biases found</td></tr>
+  <tr><td>ChaCha20</td><td>256 bit</td><td>Stream</td><td>Modern; used in TLS 1.3</td></tr>
+</table>
+<h4>Block Cipher Modes</h4>
+<ul>
+  <li><strong>ECB</strong> — Electronic Codebook; same plaintext → same ciphertext; NOT secure for most uses.</li>
+  <li><strong>CBC</strong> — Cipher Block Chaining; uses IV; each block depends on previous; common.</li>
+  <li><strong>CTR</strong> — Counter mode; turns block cipher into stream cipher; parallelizable.</li>
+  <li><strong>GCM</strong> — Galois/Counter Mode; encryption + authentication (AEAD); recommended.</li>
+</ul>
+<h4>Asymmetric Encryption (Public/Private Key Pair)</h4>
+<ul>
+  <li>Different keys for encryption and decryption; slower; solves key distribution.</li>
+  <li>Encrypt with recipient's public key → only their private key decrypts (confidentiality).</li>
+  <li>Sign with sender's private key → anyone can verify with public key (authentication, integrity, non-repudiation).</li>
+  <li>Key count for n users = 2n.</li>
+</ul>
+<table>
+  <tr><th>Algorithm</th><th>Based On</th><th>Capabilities</th></tr>
+  <tr><td>RSA</td><td>Factoring large primes</td><td>Encryption + digital signatures + key exchange</td></tr>
+  <tr><td>ECC</td><td>Elliptic curve discrete logarithm</td><td>Same security with smaller keys (256-bit ECC ≈ 3072-bit RSA)</td></tr>
+  <tr><td>Diffie-Hellman</td><td>Discrete logarithm</td><td>Key exchange ONLY (not encryption or signing); vulnerable to MITM</td></tr>
+  <tr><td>El Gamal</td><td>Based on DH</td><td>Encryption + signatures; doubles ciphertext size</td></tr>
+  <tr><td>DSA</td><td>Discrete logarithm</td><td>Digital signatures ONLY (not encryption)</td></tr>
+</table>
+<h4>Hashing (One-Way Functions)</h4>
+<table>
+  <tr><th>Algorithm</th><th>Output Size</th><th>Status</th></tr>
+  <tr><td>MD5</td><td>128 bits</td><td>Broken — collision attacks found</td></tr>
+  <tr><td>SHA-1</td><td>160 bits</td><td>Deprecated — collision demonstrated (2017)</td></tr>
+  <tr><td>SHA-2 (SHA-256/512)</td><td>256/512 bits</td><td>Current standard; widely used</td></tr>
+  <tr><td>SHA-3 (Keccak)</td><td>224/256/384/512</td><td>Latest NIST standard; different internal structure (sponge)</td></tr>
+  <tr><td>HMAC</td><td>Varies (uses underlying hash)</td><td>Hash + secret key = authentication + integrity</td></tr>
+</table>
+<h4>PKI (Public Key Infrastructure)</h4>
+<ul>
+  <li><strong>CA (Certificate Authority)</strong> — Issues, signs, and revokes digital certificates; root of trust.</li>
+  <li><strong>RA (Registration Authority)</strong> — Verifies identity before CA issues certificate.</li>
+  <li><strong>CRL (Certificate Revocation List)</strong> — List of revoked certificates; downloaded periodically.</li>
+  <li><strong>OCSP (Online Certificate Status Protocol)</strong> — Real-time certificate validation (better than CRL).</li>
+  <li><strong>X.509</strong> — Standard format for digital certificates (version, serial, issuer, subject, public key, validity, signature).</li>
+  <li><strong>Certificate Pinning</strong> — Associating a host with its expected certificate to prevent MITM.</li>
+  <li><strong>Key Escrow</strong> — Third party holds copy of encryption keys (controversial; enables recovery or lawful intercept).</li>
+</ul>
+<div class="key-concept"><strong>Digital Signature Process:</strong> 1) Sender hashes the message → 2) Encrypts hash with sender's PRIVATE key → 3) Recipient decrypts hash with sender's PUBLIC key → 4) Recipient hashes received message and compares. Match = integrity + authentication + non-repudiation.</div>
+</div></div>
+</div>
+
+<div class="topic-card">
+<div class="topic-card-header" onclick="toggleCard(this)"><h3>3.4 — Cloud Security, Virtualization &amp; Evaluation Criteria</h3><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+<div class="topic-card-body"><div class="topic-card-inner">
+<h4>Cloud Service Models</h4>
+<table>
+  <tr><th>Model</th><th>Customer Manages</th><th>Provider Manages</th><th>Examples</th></tr>
+  <tr><td>IaaS</td><td>OS, middleware, apps, data</td><td>Virtualization, servers, storage, network</td><td>AWS EC2, Azure VMs</td></tr>
+  <tr><td>PaaS</td><td>Applications, data</td><td>OS, middleware, runtime, infrastructure</td><td>Azure App Service, Heroku</td></tr>
+  <tr><td>SaaS</td><td>Data, user access config</td><td>Everything else</td><td>Office 365, Salesforce</td></tr>
+</table>
+<h4>Cloud Deployment Models</h4>
+<ul>
+  <li><strong>Public</strong> — Shared infrastructure (AWS, Azure, GCP); multi-tenant.</li>
+  <li><strong>Private</strong> — Dedicated to one organization; on-prem or hosted.</li>
+  <li><strong>Community</strong> — Shared among organizations with common goals (government, healthcare).</li>
+  <li><strong>Hybrid</strong> — Mix of public and private; data can move between.</li>
+</ul>
+<h4>Virtualization Security</h4>
+<ul>
+  <li><strong>Hypervisor Types:</strong> Type 1 (bare-metal: ESXi, Hyper-V) — more secure. Type 2 (hosted: VirtualBox, VMware Workstation) — less secure.</li>
+  <li><strong>VM Escape</strong> — Attacker breaks out of VM to access hypervisor or other VMs (critical threat).</li>
+  <li><strong>VM Sprawl</strong> — Uncontrolled proliferation of VMs leading to unmanaged/unpatched instances.</li>
+  <li><strong>Containers</strong> — Lightweight OS-level virtualization (Docker, Kubernetes); share kernel; smaller attack surface than VMs but less isolation.</li>
+</ul>
+<h4>Common Criteria (ISO 15408)</h4>
+<table>
+  <tr><th>EAL Level</th><th>Assurance</th><th>Testing</th></tr>
+  <tr><td>EAL 1</td><td>Functionally tested</td><td>Minimal</td></tr>
+  <tr><td>EAL 2</td><td>Structurally tested</td><td>Basic</td></tr>
+  <tr><td>EAL 3</td><td>Methodically tested and checked</td><td>Moderate</td></tr>
+  <tr><td>EAL 4</td><td>Methodically designed, tested, and reviewed</td><td>High (most common for commercial)</td></tr>
+  <tr><td>EAL 5</td><td>Semiformally designed and tested</td><td>Very high</td></tr>
+  <tr><td>EAL 6</td><td>Semiformally verified design and tested</td><td>Extensive</td></tr>
+  <tr><td>EAL 7</td><td>Formally verified design and tested</td><td>Most rigorous</td></tr>
+</table>
+<h4>Physical Security &amp; Fire Suppression</h4>
+<table>
+  <tr><th>Fire Class</th><th>Material</th><th>Suppression Agent</th></tr>
+  <tr><td>A</td><td>Common combustibles</td><td>Water, soda acid</td></tr>
+  <tr><td>B</td><td>Flammable liquids</td><td>CO₂, FM-200, dry chemical</td></tr>
+  <tr><td>C</td><td>Electrical equipment</td><td>CO₂, FM-200, Novec 1230</td></tr>
+  <tr><td>D</td><td>Combustible metals</td><td>Dry powder ONLY</td></tr>
+  <tr><td>K</td><td>Kitchen oils/grease</td><td>Wet chemical</td></tr>
+</table>
+<div class="info-box"><strong>Data Center:</strong> Temperature 64-75°F (18-24°C), Humidity 40-60%. Positive air pressure prevents contaminants. Hot/cold aisle containment for efficiency. FM-200 or Novec 1230 for fire suppression (safe for electronics and people).</div>
+</div></div>
+</div>
+
+<!-- DOMAIN 3 QUIZ -->
+<div class="quiz-section" id="q3">
+<div class="quiz-header" onclick="toggleCard(this)"><h3><span class="q-icon">📝</span> Domain 3 — Practice Questions (10)</h3><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+<div class="topic-card-body"><div class="quiz-inner" id="quiz3">
+
+<div class="q-item" data-correct="B"><div class="q-text">Q1. The Bell-LaPadula model's Star (*) property states:</div><div class="q-options"><label><input type="radio" name="d3q1" value="A"> A. A subject cannot read data at a higher classification</label><label><input type="radio" name="d3q1" value="B"> B. A subject cannot write data to a lower classification</label><label><input type="radio" name="d3q1" value="C"> C. A subject cannot read data at a lower classification</label><label><input type="radio" name="d3q1" value="D"> D. A subject cannot write data to a higher classification</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>Bell-LaPadula Star (*) Property: "No Write Down." A subject cannot write to a lower classification level, preventing leakage of classified data to lower levels.</div></div>
+
+<div class="q-item" data-correct="C"><div class="q-text">Q2. Which security model uses well-formed transactions and separation of duties to enforce integrity?</div><div class="q-options"><label><input type="radio" name="d3q2" value="A"> A. Bell-LaPadula</label><label><input type="radio" name="d3q2" value="B"> B. Biba</label><label><input type="radio" name="d3q2" value="C"> C. Clark-Wilson</label><label><input type="radio" name="d3q2" value="D"> D. Brewer-Nash</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>Clark-Wilson enforces integrity through well-formed transactions (access triples: Subject → TP → CDI) and separation of duties. It's designed for commercial environments.</div></div>
+
+<div class="q-item" data-correct="A"><div class="q-text">Q3. How many symmetric keys are needed for 10 people to communicate securely?</div><div class="q-options"><label><input type="radio" name="d3q3" value="A"> A. 45</label><label><input type="radio" name="d3q3" value="B"> B. 20</label><label><input type="radio" name="d3q3" value="C"> C. 100</label><label><input type="radio" name="d3q3" value="D"> D. 10</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>Symmetric key formula: n(n-1)/2 = 10(9)/2 = 45 keys.</div></div>
+
+<div class="q-item" data-correct="D"><div class="q-text">Q4. Which algorithm provides key exchange ONLY and is vulnerable to MITM attacks?</div><div class="q-options"><label><input type="radio" name="d3q4" value="A"> A. RSA</label><label><input type="radio" name="d3q4" value="B"> B. AES</label><label><input type="radio" name="d3q4" value="C"> C. DSA</label><label><input type="radio" name="d3q4" value="D"> D. Diffie-Hellman</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>Diffie-Hellman provides key exchange only (not encryption or signing) and is vulnerable to man-in-the-middle attacks because it doesn't authenticate participants.</div></div>
+
+<div class="q-item" data-correct="B"><div class="q-text">Q5. In a cloud deployment, who manages the OS and middleware in a PaaS model?</div><div class="q-options"><label><input type="radio" name="d3q5" value="A"> A. Customer</label><label><input type="radio" name="d3q5" value="B"> B. Cloud provider</label><label><input type="radio" name="d3q5" value="C"> C. Both equally</label><label><input type="radio" name="d3q5" value="D"> D. Neither — it's automated</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>In PaaS, the cloud provider manages the OS, middleware, and runtime. The customer is responsible only for applications and data.</div></div>
+
+<div class="q-item" data-correct="C"><div class="q-text">Q6. A Type 1 hypervisor runs directly on:</div><div class="q-options"><label><input type="radio" name="d3q6" value="A"> A. A host operating system</label><label><input type="radio" name="d3q6" value="B"> B. A virtual machine</label><label><input type="radio" name="d3q6" value="C"> C. Bare-metal hardware</label><label><input type="radio" name="d3q6" value="D"> D. A container runtime</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>Type 1 (bare-metal) hypervisors run directly on hardware without a host OS. Examples include VMware ESXi and Microsoft Hyper-V. They are more secure than Type 2.</div></div>
+
+<div class="q-item" data-correct="A"><div class="q-text">Q7. Which block cipher mode should NOT be used because identical plaintext blocks produce identical ciphertext blocks?</div><div class="q-options"><label><input type="radio" name="d3q7" value="A"> A. ECB</label><label><input type="radio" name="d3q7" value="B"> B. CBC</label><label><input type="radio" name="d3q7" value="C"> C. CTR</label><label><input type="radio" name="d3q7" value="D"> D. GCM</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>ECB (Electronic Codebook) encrypts each block independently, so identical plaintext blocks produce identical ciphertext blocks, leaking patterns. Never use ECB for anything beyond single-block encryption.</div></div>
+
+<div class="q-item" data-correct="D"><div class="q-text">Q8. What provides authentication, integrity, AND non-repudiation?</div><div class="q-options"><label><input type="radio" name="d3q8" value="A"> A. Symmetric encryption</label><label><input type="radio" name="d3q8" value="B"> B. Hashing alone</label><label><input type="radio" name="d3q8" value="C"> C. HMAC</label><label><input type="radio" name="d3q8" value="D"> D. Digital signatures</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>Digital signatures provide all three: authentication (verifies sender), integrity (detects changes via hash), and non-repudiation (only sender's private key could have created it). HMAC provides authentication and integrity but NOT non-repudiation since the shared secret is known by both parties.</div></div>
+
+<div class="q-item" data-correct="B"><div class="q-text">Q9. The security kernel must meet which three requirements?</div><div class="q-options"><label><input type="radio" name="d3q9" value="A"> A. Fast, encrypted, distributed</label><label><input type="radio" name="d3q9" value="B"> B. Always invoked, tamperproof, verifiable</label><label><input type="radio" name="d3q9" value="C"> C. Scalable, modular, redundant</label><label><input type="radio" name="d3q9" value="D"> D. Authenticated, encrypted, logged</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>The security kernel (implementation of the reference monitor) must be: 1) Always invoked (complete mediation), 2) Tamperproof, 3) Verifiable (small enough to be proven correct).</div></div>
+
+<div class="q-item" data-correct="C"><div class="q-text">Q10. Which fire suppression agent replaced Halon and is safe for occupied data centers?</div><div class="q-options"><label><input type="radio" name="d3q10" value="A"> A. Water sprinkler</label><label><input type="radio" name="d3q10" value="B"> B. CO₂</label><label><input type="radio" name="d3q10" value="C"> C. FM-200</label><label><input type="radio" name="d3q10" value="D"> D. Dry powder</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>FM-200 (and Novec 1230) are modern Halon replacements. They're safe for people in occupied spaces and won't damage electronics, unlike CO₂ (which can asphyxiate) or water.</div></div>
+
+<div class="score-bar" id="score-quiz3"></div>
+<button class="check-btn" style="margin-top:14px" onclick="scoreQuiz('quiz3','score-quiz3',10)">Score All — Domain 3</button>
+</div></div>
+</div>
+</section>
+
+
+<!-- ╔══════════════════════════════════════════════════════════════╗
+     ║  DOMAIN 4 — COMMUNICATION & NETWORK SECURITY (~13%)       ║
+     ╚══════════════════════════════════════════════════════════════╝ -->
+<section class="domain-section" id="domain4">
+<div class="domain-header">
+  <div class="domain-num">4</div>
+  <div><h2>Communication and <em>Network</em> Security</h2><span class="domain-weight">~13% of exam · Day 6–7</span></div>
+</div>
+<div class="expand-controls"><button class="expand-btn" onclick="toggleAll(this,'domain4')">Expand All</button></div>
+
+<div class="topic-card">
+<div class="topic-card-header" onclick="toggleCard(this)"><h3>4.1 — OSI Model, TCP/IP &amp; Network Fundamentals</h3><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+<div class="topic-card-body"><div class="topic-card-inner">
+<h4>OSI 7-Layer Model</h4>
+<table>
+  <tr><th>#</th><th>Layer</th><th>Function</th><th>Protocols</th><th>Data Unit</th><th>Devices</th></tr>
+  <tr><td>7</td><td>Application</td><td>User interface & network services</td><td>HTTP, FTP, SMTP, DNS, SNMP, LDAP</td><td>Data</td><td>Gateway, proxy</td></tr>
+  <tr><td>6</td><td>Presentation</td><td>Data format, encryption, compression</td><td>SSL/TLS, JPEG, MPEG, ASCII, EBCDIC</td><td>Data</td><td>—</td></tr>
+  <tr><td>5</td><td>Session</td><td>Session establishment, management, termination</td><td>NetBIOS, RPC, PPTP, SIP</td><td>Data</td><td>—</td></tr>
+  <tr><td>4</td><td>Transport</td><td>End-to-end delivery, error recovery, flow control</td><td>TCP (reliable), UDP (fast)</td><td>Segment</td><td>—</td></tr>
+  <tr><td>3</td><td>Network</td><td>Routing, logical addressing</td><td>IP, ICMP, IGMP, IPSec</td><td>Packet</td><td>Router, L3 switch</td></tr>
+  <tr><td>2</td><td>Data Link</td><td>Framing, MAC addressing, error detection</td><td>Ethernet, PPP, ARP, Wi-Fi (802.11)</td><td>Frame</td><td>Switch, bridge, NIC</td></tr>
+  <tr><td>1</td><td>Physical</td><td>Physical transmission (electrical, optical, radio)</td><td>Ethernet cables, fiber, radio</td><td>Bits</td><td>Hub, repeater, cable</td></tr>
+</table>
+<div class="key-concept"><strong>Mnemonics:</strong> Top-down: <strong>A</strong>ll <strong>P</strong>eople <strong>S</strong>eem <strong>T</strong>o <strong>N</strong>eed <strong>D</strong>ata <strong>P</strong>rocessing. Bottom-up: <strong>P</strong>lease <strong>D</strong>o <strong>N</strong>ot <strong>T</strong>hrow <strong>S</strong>ausage <strong>P</strong>izza <strong>A</strong>way.</div>
+<h4>TCP/IP Model (4 Layers)</h4>
+<table>
+  <tr><th>TCP/IP Layer</th><th>OSI Equivalent</th></tr>
+  <tr><td>Application</td><td>Layers 5, 6, 7</td></tr>
+  <tr><td>Transport</td><td>Layer 4</td></tr>
+  <tr><td>Internet</td><td>Layer 3</td></tr>
+  <tr><td>Network Access / Link</td><td>Layers 1, 2</td></tr>
+</table>
+<h4>TCP vs. UDP</h4>
+<ul>
+  <li><strong>TCP</strong> — Connection-oriented; 3-way handshake (SYN → SYN-ACK → ACK); reliable delivery; flow control; sequencing. Used for HTTP, FTP, SSH, SMTP.</li>
+  <li><strong>UDP</strong> — Connectionless; no handshake; faster but unreliable; no retransmission. Used for DNS, DHCP, SNMP, VoIP, streaming.</li>
+</ul>
+<h4>IPv4 vs. IPv6</h4>
+<ul>
+  <li><strong>IPv4</strong> — 32-bit addresses (4.3 billion); dotted decimal (192.168.1.1); NAT to extend address space.</li>
+  <li><strong>IPv6</strong> — 128-bit addresses (virtually unlimited); hex notation (2001:0db8::1); IPSec built-in; no NAT needed; no broadcast (uses multicast).</li>
+</ul>
+</div></div>
+</div>
+
+<div class="topic-card">
+<div class="topic-card-header" onclick="toggleCard(this)"><h3>4.2 — Network Devices, Protocols &amp; Ports</h3><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+<div class="topic-card-body"><div class="topic-card-inner">
+<h4>Network Security Devices</h4>
+<ul>
+  <li><strong>Firewall Types:</strong> Packet filtering (Layer 3/4) → Stateful inspection (tracks connections) → Application proxy (Layer 7, deep inspection) → NGFW (combines all + IPS + DPI + threat intelligence).</li>
+  <li><strong>IDS/IPS:</strong> Network-based (NIDS/NIPS) and Host-based (HIDS/HIPS). Detection methods: Signature-based (known patterns), Anomaly-based (baseline deviations), Heuristic (behavioral rules).</li>
+  <li><strong>WAF</strong> — Web Application Firewall; Layer 7; protects against OWASP Top 10 (SQLi, XSS, CSRF).</li>
+  <li><strong>NAC (Network Access Control)</strong> — Verifies device compliance before granting access (802.1X, posture checking).</li>
+  <li><strong>SIEM</strong> — Security Information & Event Management; aggregates and correlates logs from multiple sources.</li>
+  <li><strong>Proxy Server</strong> — Intermediary for requests; can filter, cache, and anonymize. Forward proxy (client-side), reverse proxy (server-side).</li>
+</ul>
+<h4>Essential Port Numbers</h4>
+<table>
+  <tr><th>Port</th><th>Protocol</th><th>Port</th><th>Protocol</th></tr>
+  <tr><td>20/21</td><td>FTP (data/control)</td><td>443</td><td>HTTPS</td></tr>
+  <tr><td>22</td><td>SSH / SCP / SFTP</td><td>445</td><td>SMB (Microsoft file sharing)</td></tr>
+  <tr><td>23</td><td>Telnet (insecure)</td><td>514</td><td>Syslog</td></tr>
+  <tr><td>25</td><td>SMTP (email send)</td><td>636</td><td>LDAPS (secure LDAP)</td></tr>
+  <tr><td>53</td><td>DNS</td><td>993</td><td>IMAPS</td></tr>
+  <tr><td>67/68</td><td>DHCP</td><td>995</td><td>POP3S</td></tr>
+  <tr><td>69</td><td>TFTP</td><td>1812/1813</td><td>RADIUS (auth/acct)</td></tr>
+  <tr><td>80</td><td>HTTP</td><td>3389</td><td>RDP</td></tr>
+  <tr><td>110</td><td>POP3</td><td>161/162</td><td>SNMP (query/trap)</td></tr>
+  <tr><td>143</td><td>IMAP</td><td>49</td><td>TACACS+</td></tr>
+  <tr><td>389</td><td>LDAP</td><td>88</td><td>Kerberos</td></tr>
+</table>
+</div></div>
+</div>
+
+<div class="topic-card">
+<div class="topic-card-header" onclick="toggleCard(this)"><h3>4.3 — VPN, IPSec, Wireless Security &amp; Network Attacks</h3><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+<div class="topic-card-body"><div class="topic-card-inner">
+<h4>IPSec</h4>
+<table>
+  <tr><th>Component</th><th>Function</th></tr>
+  <tr><td>AH (Authentication Header)</td><td>Integrity + authentication only (no encryption); protocol 51</td></tr>
+  <tr><td>ESP (Encapsulating Security Payload)</td><td>Confidentiality + integrity + authentication; protocol 50</td></tr>
+  <tr><td>Transport Mode</td><td>Encrypts only payload; original IP header preserved (end-to-end)</td></tr>
+  <tr><td>Tunnel Mode</td><td>Encrypts entire original packet + new header (gateway-to-gateway)</td></tr>
+  <tr><td>IKE (Internet Key Exchange)</td><td>Negotiates Security Associations (SAs); Phase 1 (ISAKMP SA) + Phase 2 (IPSec SA)</td></tr>
+</table>
+<h4>Wireless Security Standards</h4>
+<table>
+  <tr><th>Standard</th><th>Encryption</th><th>Auth Protocol</th><th>Status</th></tr>
+  <tr><td>WEP</td><td>RC4 (24-bit IV)</td><td>Open/Shared Key</td><td>Broken — never use</td></tr>
+  <tr><td>WPA</td><td>TKIP + RC4</td><td>PSK or 802.1X</td><td>Deprecated</td></tr>
+  <tr><td>WPA2</td><td>AES-CCMP</td><td>PSK or 802.1X (Enterprise)</td><td>Current standard</td></tr>
+  <tr><td>WPA3</td><td>AES-GCMP / SAE</td><td>SAE (replaces PSK) or 802.1X</td><td>Latest; forward secrecy; resistant to offline dictionary attacks</td></tr>
+</table>
+<h4>Common Network Attacks</h4>
+<ul>
+  <li><strong>ARP Spoofing / Poisoning</strong> — Attacker sends fake ARP replies to associate their MAC with a legitimate IP. Defense: Dynamic ARP Inspection (DAI), static ARP entries.</li>
+  <li><strong>DNS Poisoning / Spoofing</strong> — Corrupts DNS cache; redirects traffic to malicious sites. Defense: DNSSEC, DNS monitoring.</li>
+  <li><strong>MITM</strong> — Attacker intercepts communication between two parties. Defense: encryption, certificate pinning, mutual authentication.</li>
+  <li><strong>SYN Flood</strong> — Sends massive SYN requests without completing handshake. Defense: SYN cookies, rate limiting, firewall rules.</li>
+  <li><strong>Smurf Attack</strong> — ICMP broadcast amplification. Defense: disable directed broadcasts, ingress filtering.</li>
+  <li><strong>Fraggle Attack</strong> — UDP broadcast amplification (similar to Smurf). Defense: same as Smurf.</li>
+  <li><strong>VLAN Hopping</strong> — Double tagging to reach other VLANs. Defense: disable auto-trunking, set native VLAN to unused.</li>
+  <li><strong>Rogue AP / Evil Twin</strong> — Fake access point. Defense: WIDS, 802.1X, certificate-based auth.</li>
+  <li><strong>MAC Flooding</strong> — Overwhelms switch CAM table, forcing it to act as a hub. Defense: port security.</li>
+</ul>
+<h4>Network Segmentation</h4>
+<ul>
+  <li><strong>VLAN</strong> — Logical segmentation at Layer 2; separate broadcast domains.</li>
+  <li><strong>DMZ</strong> — Screened subnet hosting public-facing services between two firewalls.</li>
+  <li><strong>Microsegmentation</strong> — Zero Trust approach; granular east-west traffic controls between workloads.</li>
+  <li><strong>SDN (Software-Defined Networking)</strong> — Separates control plane from data plane; centralized management.</li>
+</ul>
+</div></div>
+</div>
+
+<!-- DOMAIN 4 QUIZ -->
+<div class="quiz-section" id="q4">
+<div class="quiz-header" onclick="toggleCard(this)"><h3><span class="q-icon">📝</span> Domain 4 — Practice Questions (10)</h3><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+<div class="topic-card-body"><div class="quiz-inner" id="quiz4">
+
+<div class="q-item" data-correct="C"><div class="q-text">Q1. At which OSI layer does a router operate?</div><div class="q-options"><label><input type="radio" name="d4q1" value="A"> A. Layer 2</label><label><input type="radio" name="d4q1" value="B"> B. Layer 4</label><label><input type="radio" name="d4q1" value="C"> C. Layer 3</label><label><input type="radio" name="d4q1" value="D"> D. Layer 7</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>Routers operate at Layer 3 (Network), using IP addresses to route packets between networks.</div></div>
+
+<div class="q-item" data-correct="B"><div class="q-text">Q2. IPSec ESP provides which of the following?</div><div class="q-options"><label><input type="radio" name="d4q2" value="A"> A. Integrity and authentication only</label><label><input type="radio" name="d4q2" value="B"> B. Confidentiality, integrity, and authentication</label><label><input type="radio" name="d4q2" value="C"> C. Confidentiality only</label><label><input type="radio" name="d4q2" value="D"> D. Key exchange only</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>ESP (Encapsulating Security Payload) provides confidentiality (encryption), integrity, and authentication. AH provides only integrity and authentication.</div></div>
+
+<div class="q-item" data-correct="D"><div class="q-text">Q3. Which wireless standard uses SAE to replace PSK and provides forward secrecy?</div><div class="q-options"><label><input type="radio" name="d4q3" value="A"> A. WEP</label><label><input type="radio" name="d4q3" value="B"> B. WPA</label><label><input type="radio" name="d4q3" value="C"> C. WPA2</label><label><input type="radio" name="d4q3" value="D"> D. WPA3</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>WPA3 uses SAE (Simultaneous Authentication of Equals) which replaces PSK and provides forward secrecy, making it resistant to offline dictionary attacks.</div></div>
+
+<div class="q-item" data-correct="A"><div class="q-text">Q4. An attacker sends fake ARP replies to associate their MAC address with the default gateway IP. This attack is:</div><div class="q-options"><label><input type="radio" name="d4q4" value="A"> A. ARP poisoning</label><label><input type="radio" name="d4q4" value="B"> B. DNS spoofing</label><label><input type="radio" name="d4q4" value="C"> C. SYN flooding</label><label><input type="radio" name="d4q4" value="D"> D. MAC flooding</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>ARP poisoning (spoofing) involves sending fake ARP replies to map the attacker's MAC address to a legitimate IP, enabling MITM attacks.</div></div>
+
+<div class="q-item" data-correct="C"><div class="q-text">Q5. Which port does Kerberos use?</div><div class="q-options"><label><input type="radio" name="d4q5" value="A"> A. 49</label><label><input type="radio" name="d4q5" value="B"> B. 636</label><label><input type="radio" name="d4q5" value="C"> C. 88</label><label><input type="radio" name="d4q5" value="D"> D. 1812</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>Kerberos uses port 88. TACACS+ uses 49, LDAPS uses 636, and RADIUS uses 1812.</div></div>
+
+<div class="q-item" data-correct="B"><div class="q-text">Q6. A DMZ is BEST described as:</div><div class="q-options"><label><input type="radio" name="d4q6" value="A"> A. An encrypted tunnel between two networks</label><label><input type="radio" name="d4q6" value="B"> B. A screened subnet between the internal network and the internet</label><label><input type="radio" name="d4q6" value="C"> C. A VLAN with restricted access</label><label><input type="radio" name="d4q6" value="D"> D. A honeypot environment</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>A DMZ is a screened subnet that sits between the internal network and the internet, typically hosting public-facing services like web and mail servers.</div></div>
+
+<div class="q-item" data-correct="A"><div class="q-text">Q7. In IPSec Tunnel Mode, what is encrypted?</div><div class="q-options"><label><input type="radio" name="d4q7" value="A"> A. The entire original packet including the IP header</label><label><input type="radio" name="d4q7" value="B"> B. Only the payload</label><label><input type="radio" name="d4q7" value="C"> C. Only the IP header</label><label><input type="radio" name="d4q7" value="D"> D. Nothing — tunnel mode only authenticates</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>Tunnel mode encrypts the entire original packet (header + payload) and adds a new IP header. Transport mode encrypts only the payload.</div></div>
+
+<div class="q-item" data-correct="D"><div class="q-text">Q8. Which IDS detection method compares traffic against known attack patterns?</div><div class="q-options"><label><input type="radio" name="d4q8" value="A"> A. Anomaly-based</label><label><input type="radio" name="d4q8" value="B"> B. Heuristic</label><label><input type="radio" name="d4q8" value="C"> C. Behavioral</label><label><input type="radio" name="d4q8" value="D"> D. Signature-based</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>Signature-based detection compares traffic against a database of known attack signatures. It's effective for known threats but cannot detect zero-day attacks.</div></div>
+
+<div class="q-item" data-correct="C"><div class="q-text">Q9. TCP uses a three-way handshake. The correct sequence is:</div><div class="q-options"><label><input type="radio" name="d4q9" value="A"> A. ACK → SYN → SYN-ACK</label><label><input type="radio" name="d4q9" value="B"> B. SYN → ACK → SYN-ACK</label><label><input type="radio" name="d4q9" value="C"> C. SYN → SYN-ACK → ACK</label><label><input type="radio" name="d4q9" value="D"> D. SYN-ACK → SYN → ACK</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>TCP three-way handshake: Client sends SYN → Server responds with SYN-ACK → Client sends ACK. Connection established.</div></div>
+
+<div class="q-item" data-correct="B"><div class="q-text">Q10. Which attack overwhelms a switch's CAM table, causing it to flood all traffic?</div><div class="q-options"><label><input type="radio" name="d4q10" value="A"> A. ARP poisoning</label><label><input type="radio" name="d4q10" value="B"> B. MAC flooding</label><label><input type="radio" name="d4q10" value="C"> C. VLAN hopping</label><label><input type="radio" name="d4q10" value="D"> D. SYN flood</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>MAC flooding overwhelms the switch's CAM (Content Addressable Memory) table with fake MAC addresses, forcing it to broadcast all traffic like a hub, enabling sniffing.</div></div>
+
+<div class="score-bar" id="score-quiz4"></div>
+<button class="check-btn" style="margin-top:14px" onclick="scoreQuiz('quiz4','score-quiz4',10)">Score All — Domain 4</button>
+</div></div>
+</div>
+</section>
+
+
+<!-- ╔══════════════════════════════════════════════════════════════╗
+     ║  DOMAIN 5 — IDENTITY AND ACCESS MANAGEMENT (~13%)          ║
+     ╚══════════════════════════════════════════════════════════════╝ -->
+<section class="domain-section" id="domain5">
+<div class="domain-header">
+  <div class="domain-num">5</div>
+  <div><h2>Identity and <em>Access</em> Management (IAM)</h2><span class="domain-weight">~13% of exam · Day 7</span></div>
+</div>
+<div class="expand-controls"><button class="expand-btn" onclick="toggleAll(this,'domain5')">Expand All</button></div>
+
+<div class="topic-card">
+<div class="topic-card-header" onclick="toggleCard(this)"><h3>5.1 — Authentication Factors, Biometrics &amp; SSO Technologies</h3><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+<div class="topic-card-body"><div class="topic-card-inner">
+<h4>Authentication Factors</h4>
+<table>
+  <tr><th>Factor</th><th>Type</th><th>Examples</th></tr>
+  <tr><td>Type 1</td><td>Something you <strong>know</strong></td><td>Password, PIN, passphrase, security questions</td></tr>
+  <tr><td>Type 2</td><td>Something you <strong>have</strong></td><td>Smart card, OTP token, phone (SMS/app), FIDO key</td></tr>
+  <tr><td>Type 3</td><td>Something you <strong>are</strong></td><td>Fingerprint, retina, iris, voice, face, palm vein</td></tr>
+  <tr><td>Type 4</td><td>Somewhere you <strong>are</strong></td><td>GPS location, IP geolocation</td></tr>
+  <tr><td>Type 5</td><td>Something you <strong>do</strong></td><td>Keystroke dynamics, gait analysis, signature</td></tr>
+</table>
+<div class="key-concept"><strong>MFA</strong> requires two or more <em>different factor types</em>. Password + PIN = single factor (both Type 1). Password + fingerprint = true MFA (Type 1 + Type 3).</div>
+<h4>Biometric Errors</h4>
+<ul>
+  <li><strong>FRR (Type I error)</strong> — False Rejection Rate; denies a legitimate user. Too sensitive.</li>
+  <li><strong>FAR (Type II error)</strong> — False Acceptance Rate; admits an impostor. Not sensitive enough.</li>
+  <li><strong>CER / EER</strong> — Crossover/Equal Error Rate; where FRR = FAR. Lower CER = more accurate system.</li>
+  <li>Most biometrics: retina scan is most accurate; fingerprint is most accepted by users.</li>
+</ul>
+<h4>SSO Technologies</h4>
+<table>
+  <tr><th>Technology</th><th>Protocol</th><th>Key Details</th></tr>
+  <tr><td><strong>Kerberos</strong></td><td>Ticket-based</td><td>Uses KDC (AS + TGS); symmetric encryption; port 88; TGT + Service Tickets; timestamps for replay protection. Weaknesses: single point of failure (KDC), time sync required.</td></tr>
+  <tr><td><strong>SAML 2.0</strong></td><td>XML-based</td><td>Web SSO; IdP (Identity Provider) asserts identity to SP (Service Provider); uses assertions (authentication, authorization, attribute).</td></tr>
+  <tr><td><strong>OAuth 2.0</strong></td><td>Authorization</td><td>Delegates access without sharing credentials; provides access tokens; NOT authentication. Used by APIs.</td></tr>
+  <tr><td><strong>OpenID Connect</strong></td><td>Authentication</td><td>Authentication layer built ON TOP of OAuth 2.0; provides ID tokens (JWT). "Login with Google/Facebook."</td></tr>
+  <tr><td><strong>RADIUS</strong></td><td>AAA</td><td>Remote Authentication Dial-In User Service; encrypts ONLY password; UDP 1812/1813; combines auth & authorization.</td></tr>
+  <tr><td><strong>TACACS+</strong></td><td>AAA</td><td>Full packet encryption; TCP port 49; separates authentication, authorization, and accounting. Preferred for device admin.</td></tr>
+</table>
+</div></div>
+</div>
+
+<div class="topic-card">
+<div class="topic-card-header" onclick="toggleCard(this)"><h3>5.2 — Access Control Models &amp; Identity Lifecycle</h3><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+<div class="topic-card-body"><div class="topic-card-inner">
+<h4>Access Control Models</h4>
+<table>
+  <tr><th>Model</th><th>Decision Made By</th><th>Description</th><th>Use Case</th></tr>
+  <tr><td><strong>DAC</strong></td><td>Resource owner</td><td>Owner sets permissions via ACLs; identity-based; most common in file systems</td><td>Windows NTFS, Linux file permissions</td></tr>
+  <tr><td><strong>MAC</strong></td><td>System (labels)</td><td>System enforces based on sensitivity labels and clearances; mandatory rules</td><td>Military, classified government systems</td></tr>
+  <tr><td><strong>RBAC</strong></td><td>Administrator (roles)</td><td>Access based on job role/function; roles mapped to permissions; most common enterprise</td><td>ERP systems, corporate apps</td></tr>
+  <tr><td><strong>ABAC</strong></td><td>Policy engine (attributes)</td><td>Access based on attributes of subject, object, action, and environment. Most granular & flexible.</td><td>Cloud, dynamic environments, XACML</td></tr>
+  <tr><td><strong>Rule-Based</strong></td><td>Rules engine</td><td>IF-THEN rules applied globally (time of day, IP range, etc.)</td><td>Firewalls, ACLs, router configs</td></tr>
+</table>
+<h4>Identity Lifecycle Management</h4>
+<ul>
+  <li><strong>Provisioning</strong> — Creating accounts, assigning initial permissions based on role.</li>
+  <li><strong>Access Review / Recertification</strong> — Periodic review (quarterly/annually) to ensure access is still appropriate.</li>
+  <li><strong>Privilege Creep</strong> — Accumulation of unnecessary access over time; detected during access reviews.</li>
+  <li><strong>Revocation</strong> — Removing specific permissions when role changes.</li>
+  <li><strong>Deprovisioning</strong> — Disabling/deleting accounts upon termination; must be immediate for security.</li>
+</ul>
+<h4>Federated Identity &amp; Zero Trust</h4>
+<ul>
+  <li><strong>Federation</strong> — Users authenticate once at their home IdP and access services at multiple SPs across organizations via trust relationships.</li>
+  <li><strong>Zero Trust</strong> — "Never trust, always verify." Authenticate every request; least privilege; micro-segmentation; continuous verification. Guided by NIST SP 800-207.</li>
+  <li><strong>JIT (Just-In-Time) Access</strong> — Grant privileges only when needed, for the minimum duration. Part of zero trust and PAM strategies.</li>
+  <li><strong>PAM (Privileged Access Management)</strong> — Special controls for admin/root accounts: vaulting, session recording, MFA, approval workflows.</li>
+</ul>
+</div></div>
+</div>
+
+<!-- DOMAIN 5 QUIZ -->
+<div class="quiz-section" id="q5">
+<div class="quiz-header" onclick="toggleCard(this)"><h3><span class="q-icon">📝</span> Domain 5 — Practice Questions (10)</h3><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+<div class="topic-card-body"><div class="quiz-inner" id="quiz5">
+
+<div class="q-item" data-correct="B"><div class="q-text">Q1. Using a password and a smart card together is an example of:</div><div class="q-options"><label><input type="radio" name="d5q1" value="A"> A. Two-step verification</label><label><input type="radio" name="d5q1" value="B"> B. Multi-factor authentication</label><label><input type="radio" name="d5q1" value="C"> C. Single-factor authentication</label><label><input type="radio" name="d5q1" value="D"> D. Biometric authentication</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>Password (something you know - Type 1) + smart card (something you have - Type 2) = multi-factor authentication using two different factor types.</div></div>
+
+<div class="q-item" data-correct="A"><div class="q-text">Q2. The Crossover Error Rate (CER) represents the point where:</div><div class="q-options"><label><input type="radio" name="d5q2" value="A"> A. False Rejection Rate equals False Acceptance Rate</label><label><input type="radio" name="d5q2" value="B"> B. The system accepts all users</label><label><input type="radio" name="d5q2" value="C"> C. The system rejects all users</label><label><input type="radio" name="d5q2" value="D"> D. Authentication response time is minimized</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>CER (or EER) is the point where FRR equals FAR. A lower CER indicates a more accurate biometric system.</div></div>
+
+<div class="q-item" data-correct="C"><div class="q-text">Q3. Which access control model enforces access based on sensitivity labels assigned by the system?</div><div class="q-options"><label><input type="radio" name="d5q3" value="A"> A. DAC</label><label><input type="radio" name="d5q3" value="B"> B. RBAC</label><label><input type="radio" name="d5q3" value="C"> C. MAC</label><label><input type="radio" name="d5q3" value="D"> D. ABAC</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>MAC (Mandatory Access Control) uses system-enforced labels (classification levels and clearances). Users cannot override these controls, unlike DAC.</div></div>
+
+<div class="q-item" data-correct="D"><div class="q-text">Q4. Kerberos authentication uses which type of encryption?</div><div class="q-options"><label><input type="radio" name="d5q4" value="A"> A. Asymmetric</label><label><input type="radio" name="d5q4" value="B"> B. Hashing only</label><label><input type="radio" name="d5q4" value="C"> C. Public key</label><label><input type="radio" name="d5q4" value="D"> D. Symmetric</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>Kerberos primarily uses symmetric encryption for ticket encryption and session keys. The KDC shares secret keys with each principal.</div></div>
+
+<div class="q-item" data-correct="A"><div class="q-text">Q5. TACACS+ differs from RADIUS in that TACACS+:</div><div class="q-options"><label><input type="radio" name="d5q5" value="A"> A. Encrypts the entire packet and separates AAA functions</label><label><input type="radio" name="d5q5" value="B"> B. Uses UDP and encrypts only the password</label><label><input type="radio" name="d5q5" value="C"> C. Is primarily used for network access control</label><label><input type="radio" name="d5q5" value="D"> D. Combines authentication and authorization</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>TACACS+ encrypts the full packet (vs. RADIUS which encrypts only the password), uses TCP (vs. UDP), and separates authentication, authorization, and accounting functions.</div></div>
+
+<div class="q-item" data-correct="B"><div class="q-text">Q6. OAuth 2.0 provides:</div><div class="q-options"><label><input type="radio" name="d5q6" value="A"> A. Authentication</label><label><input type="radio" name="d5q6" value="B"> B. Authorization (delegation)</label><label><input type="radio" name="d5q6" value="C"> C. Accounting</label><label><input type="radio" name="d5q6" value="D"> D. Encryption</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>OAuth 2.0 is an authorization framework — it delegates access without sharing credentials. OpenID Connect adds authentication on top of OAuth 2.0.</div></div>
+
+<div class="q-item" data-correct="C"><div class="q-text">Q7. Privilege creep is BEST mitigated by:</div><div class="q-options"><label><input type="radio" name="d5q7" value="A"> A. Stronger passwords</label><label><input type="radio" name="d5q7" value="B"> B. Multi-factor authentication</label><label><input type="radio" name="d5q7" value="C"> C. Regular access reviews and recertification</label><label><input type="radio" name="d5q7" value="D"> D. Network segmentation</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>Privilege creep is detected and remediated through periodic access reviews (recertification), where managers validate that each user's access is still appropriate for their current role.</div></div>
+
+<div class="q-item" data-correct="D"><div class="q-text">Q8. Which access control model is MOST flexible for cloud environments with dynamic access requirements?</div><div class="q-options"><label><input type="radio" name="d5q8" value="A"> A. DAC</label><label><input type="radio" name="d5q8" value="B"> B. MAC</label><label><input type="radio" name="d5q8" value="C"> C. RBAC</label><label><input type="radio" name="d5q8" value="D"> D. ABAC</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>ABAC (Attribute-Based Access Control) evaluates multiple attributes (user role, time, location, device, resource type) making it the most flexible for dynamic cloud environments.</div></div>
+
+<div class="q-item" data-correct="A"><div class="q-text">Q9. A Kerberos weakness is that it relies on:</div><div class="q-options"><label><input type="radio" name="d5q9" value="A"> A. A single KDC which is a single point of failure</label><label><input type="radio" name="d5q9" value="B"> B. Public key infrastructure</label><label><input type="radio" name="d5q9" value="C"> C. Biometric verification</label><label><input type="radio" name="d5q9" value="D"> D. Cloud-based authentication</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>The KDC (Key Distribution Center) is a single point of failure in Kerberos. If it goes down, no one can authenticate. It also requires strict time synchronization across all systems.</div></div>
+
+<div class="q-item" data-correct="B"><div class="q-text">Q10. "Never trust, always verify" describes which security approach?</div><div class="q-options"><label><input type="radio" name="d5q10" value="A"> A. Defense in depth</label><label><input type="radio" name="d5q10" value="B"> B. Zero Trust Architecture</label><label><input type="radio" name="d5q10" value="C"> C. Mandatory Access Control</label><label><input type="radio" name="d5q10" value="D"> D. Role-Based Access Control</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>Zero Trust Architecture assumes no implicit trust. Every access request must be verified regardless of source location (internal or external). Guided by NIST SP 800-207.</div></div>
+
+<div class="score-bar" id="score-quiz5"></div>
+<button class="check-btn" style="margin-top:14px" onclick="scoreQuiz('quiz5','score-quiz5',10)">Score All — Domain 5</button>
+</div></div>
+</div>
+</section>
+
+
+<!-- ╔══════════════════════════════════════════════════════════════╗
+     ║  DOMAIN 6 — SECURITY ASSESSMENT & TESTING (~12%)          ║
+     ╚══════════════════════════════════════════════════════════════╝ -->
+<section class="domain-section" id="domain6">
+<div class="domain-header">
+  <div class="domain-num">6</div>
+  <div><h2>Security <em>Assessment</em> and Testing</h2><span class="domain-weight">~12% of exam · Day 8</span></div>
+</div>
+<div class="expand-controls"><button class="expand-btn" onclick="toggleAll(this,'domain6')">Expand All</button></div>
+
+<div class="topic-card">
+<div class="topic-card-header" onclick="toggleCard(this)"><h3>6.1 — Vulnerability Assessment &amp; Penetration Testing</h3><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+<div class="topic-card-body"><div class="topic-card-inner">
+<h4>Vulnerability Assessment vs. Pen Test</h4>
+<table>
+  <tr><th>Aspect</th><th>Vulnerability Assessment</th><th>Penetration Test</th></tr>
+  <tr><td>Goal</td><td>Identify & catalog vulnerabilities</td><td>Exploit vulnerabilities; prove impact</td></tr>
+  <tr><td>Approach</td><td>Automated scanning, passive</td><td>Manual & automated, active exploitation</td></tr>
+  <tr><td>Scope</td><td>Broad — scan everything</td><td>Targeted — specific systems/goals</td></tr>
+  <tr><td>Output</td><td>List of vulnerabilities with severity</td><td>Proof of exploitation, attack paths</td></tr>
+  <tr><td>Frequency</td><td>Regular (monthly/quarterly)</td><td>Annual or on significant changes</td></tr>
+</table>
+<h4>Vulnerability Scoring</h4>
+<ul>
+  <li><strong>CVSS</strong> — Common Vulnerability Scoring System (0-10); Base, Temporal, Environmental scores.</li>
+  <li><strong>CVE</strong> — Common Vulnerabilities and Exposures; unique identifier (e.g., CVE-2024-12345).</li>
+  <li><strong>CWE</strong> — Common Weakness Enumeration; categorizes software weakness types.</li>
+  <li><strong>NVD</strong> — National Vulnerability Database; enriches CVEs with CVSS scores and analysis.</li>
+</ul>
+<h4>Pen Test Types &amp; Phases</h4>
+<ul>
+  <li><strong>Black Box</strong> — Zero knowledge (external attacker simulation).</li>
+  <li><strong>White Box</strong> — Full knowledge (source code, architecture, credentials).</li>
+  <li><strong>Gray Box</strong> — Partial knowledge (insider perspective).</li>
+</ul>
+<ul>
+  <li><strong>Phases:</strong> 1. Planning &amp; Scoping (RoE) → 2. Reconnaissance (OSINT, passive/active) → 3. Scanning &amp; Enumeration → 4. Gaining Access (exploitation) → 5. Maintaining Access → 6. Covering Tracks → 7. Analysis &amp; Reporting</li>
+</ul>
+<div class="warn-box"><strong>Rules of Engagement (RoE)</strong> — Must be signed before testing begins. Defines: scope, authorized targets, testing window, techniques allowed, emergency contacts, liability, data handling, and reporting requirements.</div>
+</div></div>
+</div>
+
+<div class="topic-card">
+<div class="topic-card-header" onclick="toggleCard(this)"><h3>6.2 — Audits, SOC Reports &amp; Log Management</h3><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+<div class="topic-card-body"><div class="topic-card-inner">
+<h4>SOC Reports (AICPA)</h4>
+<table>
+  <tr><th>Report</th><th>Focus</th><th>Type I vs. Type II</th><th>Audience</th></tr>
+  <tr><td><strong>SOC 1</strong></td><td>Financial reporting controls (ICFR)</td><td>Type I: design at a point in time. Type II: design + operating effectiveness over a period (usually 6-12 months).</td><td>Auditors, management</td></tr>
+  <tr><td><strong>SOC 2</strong></td><td>Trust Service Criteria: Security, Availability, Processing Integrity, Confidentiality, Privacy</td><td>Same distinction</td><td>Management, specific users (restricted)</td></tr>
+  <tr><td><strong>SOC 3</strong></td><td>Same as SOC 2 but general-use summary</td><td>General report only</td><td>Public / anyone</td></tr>
+</table>
+<h4>SIEM &amp; Log Management</h4>
+<ul>
+  <li><strong>SIEM</strong> — Aggregates, normalizes, correlates, and analyzes logs from multiple sources in real-time.</li>
+  <li><strong>Log sources:</strong> Firewalls, IDS/IPS, OS events, application logs, authentication systems, endpoint agents.</li>
+  <li><strong>Best practices:</strong> Centralized logging, log integrity protection (write-once/WORM), time synchronization (NTP), defined retention policies (based on legal/compliance requirements), log review procedures.</li>
+</ul>
+<h4>Software Testing Types</h4>
+<table>
+  <tr><th>Test Type</th><th>Description</th></tr>
+  <tr><td>SAST</td><td>Static analysis of source code without execution (white-box); finds coding errors early</td></tr>
+  <tr><td>DAST</td><td>Tests running application (black-box); simulates attacks against deployed app</td></tr>
+  <tr><td>IAST</td><td>Combines SAST + DAST; instruments running app for deeper analysis</td></tr>
+  <tr><td>SCA</td><td>Software Composition Analysis; scans third-party libraries for known vulnerabilities</td></tr>
+  <tr><td>Fuzzing</td><td>Sends random/malformed inputs to find crashes, memory leaks, and unhandled exceptions</td></tr>
+  <tr><td>Regression</td><td>Ensures code changes don't break existing functionality</td></tr>
+  <tr><td>Code Review</td><td>Manual peer review; Fagan inspection (formal process)</td></tr>
+</table>
+</div></div>
+</div>
+
+<!-- DOMAIN 6 QUIZ -->
+<div class="quiz-section" id="q6">
+<div class="quiz-header" onclick="toggleCard(this)"><h3><span class="q-icon">📝</span> Domain 6 — Practice Questions (10)</h3><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+<div class="topic-card-body"><div class="quiz-inner" id="quiz6">
+
+<div class="q-item" data-correct="C"><div class="q-text">Q1. A pen tester with no prior knowledge of the target systems is performing a:</div><div class="q-options"><label><input type="radio" name="d6q1" value="A"> A. White box test</label><label><input type="radio" name="d6q1" value="B"> B. Gray box test</label><label><input type="radio" name="d6q1" value="C"> C. Black box test</label><label><input type="radio" name="d6q1" value="D"> D. Regression test</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>Black box testing gives the tester zero knowledge of the target, simulating an external attacker with no insider information.</div></div>
+
+<div class="q-item" data-correct="A"><div class="q-text">Q2. SOC 2 Type II evaluates:</div><div class="q-options"><label><input type="radio" name="d6q2" value="A"> A. Design and operating effectiveness of controls over a period</label><label><input type="radio" name="d6q2" value="B"> B. Financial reporting controls at a point in time</label><label><input type="radio" name="d6q2" value="C"> C. Security controls design only</label><label><input type="radio" name="d6q2" value="D"> D. Public-facing summary of controls</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>SOC 2 Type II evaluates both the design AND operating effectiveness of controls based on Trust Service Criteria over a defined period (typically 6-12 months).</div></div>
+
+<div class="q-item" data-correct="D"><div class="q-text">Q3. DAST testing is characterized by:</div><div class="q-options"><label><input type="radio" name="d6q3" value="A"> A. Analyzing source code before compilation</label><label><input type="radio" name="d6q3" value="B"> B. Reviewing code in a peer meeting</label><label><input type="radio" name="d6q3" value="C"> C. Testing libraries for known CVEs</label><label><input type="radio" name="d6q3" value="D"> D. Testing a running application from the outside</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>DAST (Dynamic Application Security Testing) tests a running application from the outside (black-box), simulating attacks against the deployed application.</div></div>
+
+<div class="q-item" data-correct="B"><div class="q-text">Q4. What document must be signed before a penetration test begins?</div><div class="q-options"><label><input type="radio" name="d6q4" value="A"> A. NDA only</label><label><input type="radio" name="d6q4" value="B"> B. Rules of Engagement (RoE)</label><label><input type="radio" name="d6q4" value="C"> C. Acceptable Use Policy</label><label><input type="radio" name="d6q4" value="D"> D. Risk acceptance statement</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>The Rules of Engagement must be agreed upon and signed before any penetration testing begins, defining scope, authorized actions, timing, and legal protections.</div></div>
+
+<div class="q-item" data-correct="A"><div class="q-text">Q5. Fuzz testing works by:</div><div class="q-options"><label><input type="radio" name="d6q5" value="A"> A. Sending random or malformed data as input to find crashes</label><label><input type="radio" name="d6q5" value="B"> B. Comparing code against known vulnerability signatures</label><label><input type="radio" name="d6q5" value="C"> C. Reviewing code in a formal inspection</label><label><input type="radio" name="d6q5" value="D"> D. Scanning network ports for open services</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>Fuzz testing (fuzzing) sends random, malformed, or unexpected inputs to an application to trigger crashes, memory leaks, or unhandled exceptions that reveal vulnerabilities.</div></div>
+
+<div class="q-item" data-correct="C"><div class="q-text">Q6. CVSS scores range from:</div><div class="q-options"><label><input type="radio" name="d6q6" value="A"> A. 1 to 5</label><label><input type="radio" name="d6q6" value="B"> B. Low to Critical</label><label><input type="radio" name="d6q6" value="C"> C. 0.0 to 10.0</label><label><input type="radio" name="d6q6" value="D"> D. A through F</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>CVSS (Common Vulnerability Scoring System) uses a numeric scale from 0.0 to 10.0, where 10.0 is the most critical.</div></div>
+
+<div class="q-item" data-correct="B"><div class="q-text">Q7. Which analysis type scans third-party libraries and dependencies for known vulnerabilities?</div><div class="q-options"><label><input type="radio" name="d6q7" value="A"> A. SAST</label><label><input type="radio" name="d6q7" value="B"> B. SCA (Software Composition Analysis)</label><label><input type="radio" name="d6q7" value="C"> C. DAST</label><label><input type="radio" name="d6q7" value="D"> D. Fuzzing</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>SCA (Software Composition Analysis) identifies open-source and third-party components in an application and checks them against known vulnerability databases.</div></div>
+
+<div class="q-item" data-correct="D"><div class="q-text">Q8. A SOC 3 report is designed for:</div><div class="q-options"><label><input type="radio" name="d6q8" value="A"> A. Financial auditors only</label><label><input type="radio" name="d6q8" value="B"> B. Internal management only</label><label><input type="radio" name="d6q8" value="C"> C. Specific contracted parties only</label><label><input type="radio" name="d6q8" value="D"> D. General public distribution</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>SOC 3 is a general-use report suitable for public distribution — a summary version of SOC 2 without the detailed testing results.</div></div>
+
+<div class="q-item" data-correct="A"><div class="q-text">Q9. The FIRST step in a penetration test is:</div><div class="q-options"><label><input type="radio" name="d6q9" value="A"> A. Planning and defining scope</label><label><input type="radio" name="d6q9" value="B"> B. Active scanning</label><label><input type="radio" name="d6q9" value="C"> C. Exploitation</label><label><input type="radio" name="d6q9" value="D"> D. Report writing</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>Planning and scoping (including signing the RoE) is always the first step before any reconnaissance or scanning begins.</div></div>
+
+<div class="q-item" data-correct="C"><div class="q-text">Q10. KRI stands for:</div><div class="q-options"><label><input type="radio" name="d6q10" value="A"> A. Key Recovery Indicator</label><label><input type="radio" name="d6q10" value="B"> B. Key Response Initiative</label><label><input type="radio" name="d6q10" value="C"> C. Key Risk Indicator</label><label><input type="radio" name="d6q10" value="D"> D. Key Readiness Index</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>Key Risk Indicators (KRIs) are early warning metrics that signal increasing risk levels before incidents occur.</div></div>
+
+<div class="score-bar" id="score-quiz6"></div>
+<button class="check-btn" style="margin-top:14px" onclick="scoreQuiz('quiz6','score-quiz6',10)">Score All — Domain 6</button>
+</div></div>
+</div>
+</section>
+
+
+<!-- ╔══════════════════════════════════════════════════════════════╗
+     ║  DOMAIN 7 — SECURITY OPERATIONS (~13%)                     ║
+     ╚══════════════════════════════════════════════════════════════╝ -->
+<section class="domain-section" id="domain7">
+<div class="domain-header">
+  <div class="domain-num">7</div>
+  <div><h2>Security <em>Operations</em></h2><span class="domain-weight">~13% of exam · Day 9</span></div>
+</div>
+<div class="expand-controls"><button class="expand-btn" onclick="toggleAll(this,'domain7')">Expand All</button></div>
+
+<div class="topic-card">
+<div class="topic-card-header" onclick="toggleCard(this)"><h3>7.1 — Incident Response, Evidence &amp; Forensics</h3><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+<div class="topic-card-body"><div class="topic-card-inner">
+<h4>NIST IR Lifecycle (SP 800-61)</h4>
+<ul>
+  <li><strong>1. Preparation</strong> — Policies, CSIRT formation, tools, training, communication plans, management support.</li>
+  <li><strong>2. Detection &amp; Analysis</strong> — Monitoring, SIEM alerts, triage, classification (severity/priority), notification chains.</li>
+  <li><strong>3. Containment, Eradication &amp; Recovery</strong></li>
+  <ul>
+    <li>Containment: Short-term (isolate affected systems) + Long-term (apply temporary fixes).</li>
+    <li>Eradication: Remove root cause (malware, compromised accounts, vulnerabilities).</li>
+    <li>Recovery: Restore systems from clean backups; verify; monitor for recurrence.</li>
+  </ul>
+  <li><strong>4. Post-Incident Activity</strong> — Lessons learned meeting (within 2 weeks); root cause analysis; update procedures; evidence retention.</li>
+</ul>
+<h4>Evidence Handling</h4>
+<ul>
+  <li><strong>Chain of Custody</strong> — Documented record of who handled evidence, when, and what they did. Must be unbroken for legal admissibility.</li>
+  <li><strong>Evidence Types:</strong> Real/Physical (tangible objects) → Documentary (logs, documents — requires authentication) → Testimonial (expert/witness statements) → Demonstrative (charts, models).</li>
+  <li><strong>Best Evidence Rule</strong> — Original documents preferred over copies.</li>
+  <li><strong>Hearsay Rule</strong> — Secondhand info generally not admissible (computer logs are an exception under business records rule).</li>
+</ul>
+<h4>Digital Forensics</h4>
+<ul>
+  <li><strong>Order of Volatility (most → least):</strong> CPU registers/cache → RAM → Swap/page file → HDD/SSD → Removable media → Network traffic → Backup tapes → Printed output.</li>
+  <li><strong>Forensic Image</strong> — Bit-for-bit copy (dd, FTK Imager); always use a <strong>write blocker</strong>.</li>
+  <li><strong>Process:</strong> Identify → Collect (preserve evidence, chain of custody) → Examine → Analyze → Report.</li>
+  <li><strong>Legal Holds / Litigation Holds</strong> — Requirement to preserve all potentially relevant evidence when litigation is anticipated.</li>
+</ul>
+</div></div>
+</div>
+
+<div class="topic-card">
+<div class="topic-card-header" onclick="toggleCard(this)"><h3>7.2 — Disaster Recovery, Backup &amp; High Availability</h3><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+<div class="topic-card-body"><div class="topic-card-inner">
+<h4>Recovery Sites</h4>
+<table>
+  <tr><th>Type</th><th>Equipment</th><th>Data</th><th>RTO</th><th>Cost</th></tr>
+  <tr><td><strong>Hot Site</strong></td><td>Fully equipped, mirrors production</td><td>Real-time replication</td><td>Minutes–hours</td><td>Highest</td></tr>
+  <tr><td><strong>Warm Site</strong></td><td>Partial equipment</td><td>Needs data restoration</td><td>Hours–days</td><td>Moderate</td></tr>
+  <tr><td><strong>Cold Site</strong></td><td>Empty facility (power, HVAC, connectivity)</td><td>Must procure everything</td><td>Days–weeks</td><td>Lowest</td></tr>
+  <tr><td><strong>Mobile Site</strong></td><td>Portable/container-based</td><td>Deployable</td><td>Hours–days</td><td>Moderate</td></tr>
+  <tr><td><strong>Cloud / DRaaS</strong></td><td>On-demand infrastructure</td><td>Cloud replication</td><td>Minutes–hours</td><td>Pay-per-use</td></tr>
+</table>
+<h4>Backup Strategies</h4>
+<table>
+  <tr><th>Type</th><th>What's Backed Up</th><th>Backup Speed</th><th>Restore Speed</th><th>Archive Bit</th></tr>
+  <tr><td>Full</td><td>Everything</td><td>Slowest</td><td>Fastest</td><td>Clears all</td></tr>
+  <tr><td>Incremental</td><td>Changed since LAST backup (any type)</td><td>Fastest</td><td>Slowest (need full + all incrementals)</td><td>Clears changed</td></tr>
+  <tr><td>Differential</td><td>Changed since last FULL backup</td><td>Moderate</td><td>Moderate (need full + latest differential)</td><td>Does NOT clear</td></tr>
+</table>
+<h4>RAID Levels</h4>
+<table>
+  <tr><th>RAID</th><th>Method</th><th>Min Disks</th><th>Fault Tolerance</th><th>Performance</th></tr>
+  <tr><td>0</td><td>Striping</td><td>2</td><td>None</td><td>Best read/write</td></tr>
+  <tr><td>1</td><td>Mirroring</td><td>2</td><td>1 disk failure</td><td>Good read</td></tr>
+  <tr><td>5</td><td>Striping + distributed parity</td><td>3</td><td>1 disk failure</td><td>Good</td></tr>
+  <tr><td>6</td><td>Striping + double parity</td><td>4</td><td>2 disk failures</td><td>Good</td></tr>
+  <tr><td>10 (1+0)</td><td>Mirrored stripes</td><td>4</td><td>1 per mirror pair</td><td>Excellent</td></tr>
+</table>
+</div></div>
+</div>
+
+<div class="topic-card">
+<div class="topic-card-header" onclick="toggleCard(this)"><h3>7.3 — Change, Configuration &amp; Patch Management</h3><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+<div class="topic-card-body"><div class="topic-card-inner">
+<h4>Change Management</h4>
+<ul>
+  <li>Request → Impact Analysis → Approval (CAB — Change Advisory Board) → Test → Implement → Verify → Document.</li>
+  <li>Emergency changes still require after-the-fact documentation and review.</li>
+  <li>Rollback plan must exist for every change.</li>
+</ul>
+<h4>Configuration Management</h4>
+<ul>
+  <li>Establish and maintain system baselines (approved configurations).</li>
+  <li><strong>CMDB</strong> — Tracks all Configuration Items (CIs) and their relationships.</li>
+  <li>Tools: Puppet, Chef, Ansible, Terraform (IaC — Infrastructure as Code).</li>
+  <li>CIS Benchmarks and DISA STIGs for secure baselines.</li>
+</ul>
+<h4>Patch Management Cycle</h4>
+<ul>
+  <li>Monitor (vendor advisories, CVEs) → Evaluate (criticality, applicability) → Test (staging environment) → Approve → Deploy → Verify → Document.</li>
+  <li>Prioritize based on CVSS score × asset criticality.</li>
+  <li>Virtual patching (WAF/IPS rules) for emergency protection before patch deployment.</li>
+</ul>
+</div></div>
+</div>
+
+<!-- DOMAIN 7 QUIZ -->
+<div class="quiz-section" id="q7">
+<div class="quiz-header" onclick="toggleCard(this)"><h3><span class="q-icon">📝</span> Domain 7 — Practice Questions (10)</h3><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+<div class="topic-card-body"><div class="quiz-inner" id="quiz7">
+
+<div class="q-item" data-correct="B"><div class="q-text">Q1. The FIRST step in the NIST incident response lifecycle is:</div><div class="q-options"><label><input type="radio" name="d7q1" value="A"> A. Detection and Analysis</label><label><input type="radio" name="d7q1" value="B"> B. Preparation</label><label><input type="radio" name="d7q1" value="C"> C. Containment</label><label><input type="radio" name="d7q1" value="D"> D. Recovery</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>Preparation is always the first phase — establishing the CSIRT, policies, tools, and training before incidents occur.</div></div>
+
+<div class="q-item" data-correct="D"><div class="q-text">Q2. Which backup type requires a full backup plus ALL subsequent backups to restore?</div><div class="q-options"><label><input type="radio" name="d7q2" value="A"> A. Full</label><label><input type="radio" name="d7q2" value="B"> B. Differential</label><label><input type="radio" name="d7q2" value="C"> C. Mirror</label><label><input type="radio" name="d7q2" value="D"> D. Incremental</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>Incremental backup restoration requires the last full backup plus every incremental backup taken since then, in order.</div></div>
+
+<div class="q-item" data-correct="A"><div class="q-text">Q3. In the order of volatility, which should be collected FIRST?</div><div class="q-options"><label><input type="radio" name="d7q3" value="A"> A. CPU registers and cache</label><label><input type="radio" name="d7q3" value="B"> B. Hard drive contents</label><label><input type="radio" name="d7q3" value="C"> C. Backup tapes</label><label><input type="radio" name="d7q3" value="D"> D. Network logs</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>CPU registers and cache are the most volatile — they disappear instantly when power is lost. Collect the most volatile evidence first.</div></div>
+
+<div class="q-item" data-correct="C"><div class="q-text">Q4. RAID 5 requires a minimum of how many disks?</div><div class="q-options"><label><input type="radio" name="d7q4" value="A"> A. 2</label><label><input type="radio" name="d7q4" value="B"> B. 4</label><label><input type="radio" name="d7q4" value="C"> C. 3</label><label><input type="radio" name="d7q4" value="D"> D. 5</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>RAID 5 (striping with distributed parity) requires a minimum of 3 disks and can survive 1 disk failure.</div></div>
+
+<div class="q-item" data-correct="B"><div class="q-text">Q5. A hot site provides:</div><div class="q-options"><label><input type="radio" name="d7q5" value="A"> A. Empty space with power and cooling</label><label><input type="radio" name="d7q5" value="B"> B. Fully equipped systems with real-time data replication</label><label><input type="radio" name="d7q5" value="C"> C. Partial equipment requiring several days to activate</label><label><input type="radio" name="d7q5" value="D"> D. A mobile container-based facility</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>A hot site is fully equipped with hardware, software, and real-time data replication, providing the fastest recovery (minutes to hours) at the highest cost.</div></div>
+
+<div class="q-item" data-correct="A"><div class="q-text">Q6. Chain of custody ensures:</div><div class="q-options"><label><input type="radio" name="d7q6" value="A"> A. Evidence integrity and admissibility in court</label><label><input type="radio" name="d7q6" value="B"> B. Faster incident response</label><label><input type="radio" name="d7q6" value="C"> C. Backup data availability</label><label><input type="radio" name="d7q6" value="D"> D. System configuration consistency</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>Chain of custody documents who handled evidence, when, and what actions were taken, ensuring evidence integrity and admissibility in legal proceedings.</div></div>
+
+<div class="q-item" data-correct="D"><div class="q-text">Q7. The Change Advisory Board (CAB) is responsible for:</div><div class="q-options"><label><input type="radio" name="d7q7" value="A"> A. Implementing security patches</label><label><input type="radio" name="d7q7" value="B"> B. Writing security policies</label><label><input type="radio" name="d7q7" value="C"> C. Monitoring network traffic</label><label><input type="radio" name="d7q7" value="D"> D. Reviewing and approving change requests</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>The CAB evaluates change requests, assesses impact and risk, and approves or denies changes to the production environment.</div></div>
+
+<div class="q-item" data-correct="C"><div class="q-text">Q8. A write blocker is used during forensics to:</div><div class="q-options"><label><input type="radio" name="d7q8" value="A"> A. Encrypt evidence</label><label><input type="radio" name="d7q8" value="B"> B. Speed up data collection</label><label><input type="radio" name="d7q8" value="C"> C. Prevent modification of the original evidence</label><label><input type="radio" name="d7q8" value="D"> D. Compress forensic images</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>Write blockers prevent any writes to the original evidence media during forensic imaging, preserving evidence integrity.</div></div>
+
+<div class="q-item" data-correct="B"><div class="q-text">Q9. Post-incident lessons learned meetings should occur:</div><div class="q-options"><label><input type="radio" name="d7q9" value="A"> A. Only for major incidents</label><label><input type="radio" name="d7q9" value="B"> B. After every incident, while details are fresh</label><label><input type="radio" name="d7q9" value="C"> C. During the next annual audit</label><label><input type="radio" name="d7q9" value="D"> D. Only when legal counsel is present</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>Lessons learned should be conducted after every incident, ideally within two weeks while details are still fresh, to improve future response.</div></div>
+
+<div class="q-item" data-correct="A"><div class="q-text">Q10. Virtual patching is BEST described as:</div><div class="q-options"><label><input type="radio" name="d7q10" value="A"> A. Using WAF/IPS rules to protect against a vulnerability before the actual patch is applied</label><label><input type="radio" name="d7q10" value="B"> B. Patching virtual machines only</label><label><input type="radio" name="d7q10" value="C"> C. Using AI to automatically generate patches</label><label><input type="radio" name="d7q10" value="D"> D. Applying patches in a virtual test environment</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>Virtual patching uses WAF or IPS rules to block exploitation of a known vulnerability as a temporary measure until the vendor patch can be properly tested and deployed.</div></div>
+
+<div class="score-bar" id="score-quiz7"></div>
+<button class="check-btn" style="margin-top:14px" onclick="scoreQuiz('quiz7','score-quiz7',10)">Score All — Domain 7</button>
+</div></div>
+</div>
+</section>
+
+
+<!-- ╔══════════════════════════════════════════════════════════════╗
+     ║  DOMAIN 8 — SOFTWARE DEVELOPMENT SECURITY (~11%)           ║
+     ╚══════════════════════════════════════════════════════════════╝ -->
+<section class="domain-section" id="domain8">
+<div class="domain-header">
+  <div class="domain-num">8</div>
+  <div><h2>Software Development <em>Security</em></h2><span class="domain-weight">~11% of exam · Day 10</span></div>
+</div>
+<div class="expand-controls"><button class="expand-btn" onclick="toggleAll(this,'domain8')">Expand All</button></div>
+
+<div class="topic-card">
+<div class="topic-card-header" onclick="toggleCard(this)"><h3>8.1 — SDLC, Development Models &amp; Secure Coding</h3><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+<div class="topic-card-body"><div class="topic-card-inner">
+<h4>SDLC Phases with Security Activities</h4>
+<table>
+  <tr><th>Phase</th><th>Security Activity</th></tr>
+  <tr><td>Requirements</td><td>Security requirements, abuse cases, risk assessment, compliance mapping</td></tr>
+  <tr><td>Design</td><td>Threat modeling (STRIDE), security architecture, design review</td></tr>
+  <tr><td>Implementation</td><td>Secure coding standards, SAST, code review, secret management</td></tr>
+  <tr><td>Testing</td><td>DAST, IAST, fuzzing, pen testing, regression testing</td></tr>
+  <tr><td>Deployment</td><td>Configuration hardening, vulnerability scanning, change management</td></tr>
+  <tr><td>Maintenance</td><td>Patch management, monitoring, incident response, periodic reviews</td></tr>
+</table>
+<h4>Development Models</h4>
+<table>
+  <tr><th>Model</th><th>Approach</th><th>Best For</th></tr>
+  <tr><td><strong>Waterfall</strong></td><td>Sequential; no backtracking; heavy documentation</td><td>Well-defined, stable requirements</td></tr>
+  <tr><td><strong>V-Model</strong></td><td>Waterfall + testing at each phase; verification & validation</td><td>High-assurance systems</td></tr>
+  <tr><td><strong>Agile / Scrum</strong></td><td>Iterative sprints (2-4 weeks); adaptive; continuous feedback</td><td>Rapidly changing requirements</td></tr>
+  <tr><td><strong>Spiral</strong></td><td>Risk-driven; iterative with risk analysis at each cycle</td><td>Large, high-risk projects</td></tr>
+  <tr><td><strong>DevOps</strong></td><td>Dev + Ops; CI/CD pipelines; automation; shared responsibility</td><td>Continuous delivery</td></tr>
+  <tr><td><strong>DevSecOps</strong></td><td>DevOps + integrated security at every stage; "shift left"</td><td>Modern secure development</td></tr>
+  <tr><td><strong>RAD</strong></td><td>Rapid prototyping; heavy user involvement; iterative</td><td>Quick turnaround projects</td></tr>
+</table>
+<h4>Maturity Models</h4>
+<ul>
+  <li><strong>CMMI:</strong> Initial (chaotic) → Managed (repeatable) → Defined (standardized) → Quantitatively Managed (metrics-driven) → Optimizing (continuous improvement).</li>
+  <li><strong>SAMM (OWASP)</strong> — Software Assurance Maturity Model; measures security practices across governance, design, implementation, verification, operations.</li>
+</ul>
+</div></div>
+</div>
+
+<div class="topic-card">
+<div class="topic-card-header" onclick="toggleCard(this)"><h3>8.2 — Application Attacks, OWASP Top 10 &amp; Database Security</h3><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+<div class="topic-card-body"><div class="topic-card-inner">
+<h4>Common Application Attacks</h4>
+<table>
+  <tr><th>Attack</th><th>Description</th><th>Defense</th></tr>
+  <tr><td><strong>SQL Injection</strong></td><td>Injects SQL into input fields to read/modify database</td><td>Parameterized queries, stored procedures, input validation, least-privilege DB accounts</td></tr>
+  <tr><td><strong>XSS (Cross-Site Scripting)</strong></td><td>Injects malicious scripts into web pages viewed by others</td><td>Output encoding, CSP headers, input sanitization. Types: Reflected, Stored, DOM-based</td></tr>
+  <tr><td><strong>CSRF</strong></td><td>Forces authenticated user to execute unwanted actions</td><td>Anti-CSRF tokens, SameSite cookies, referer validation</td></tr>
+  <tr><td><strong>Buffer Overflow</strong></td><td>Writes beyond buffer boundaries to execute arbitrary code</td><td>Bounds checking, ASLR, DEP/NX bit, safe languages (Rust, Go), stack canaries</td></tr>
+  <tr><td><strong>TOCTOU</strong></td><td>Race condition between check and use of a resource</td><td>File locking, atomic operations, mutex</td></tr>
+  <tr><td><strong>SSRF</strong></td><td>Server-Side Request Forgery; forces server to make requests to internal resources</td><td>URL allowlisting, network segmentation, input validation</td></tr>
+  <tr><td><strong>XXE</strong></td><td>XML External Entity; exploits XML parsers to read files, SSRF, DoS</td><td>Disable external entity processing, use JSON instead</td></tr>
+  <tr><td><strong>Insecure Deserialization</strong></td><td>Exploits deserialization of untrusted data for RCE</td><td>Input validation, allowlisting classes, integrity checks</td></tr>
+  <tr><td><strong>Directory Traversal</strong></td><td>Uses ../ to access files outside intended directory</td><td>Input validation, canonicalization, chroot jails</td></tr>
+</table>
+<div class="key-concept"><strong>Input validation is the #1 defense</strong> against injection attacks. Always validate on the SERVER SIDE — client-side validation can be bypassed. Prefer allowlisting (known-good) over blocklisting (known-bad).</div>
+<h4>Database Security</h4>
+<ul>
+  <li><strong>ACID Properties:</strong> Atomicity (all or nothing), Consistency (valid state transitions), Isolation (concurrent transactions don't interfere), Durability (committed data survives failures).</li>
+  <li><strong>Views</strong> — Virtual tables restricting what data users see (logical access control).</li>
+  <li><strong>Polyinstantiation</strong> — Multiple rows with same primary key at different classification levels.</li>
+  <li><strong>Aggregation</strong> — Combining non-sensitive data to derive sensitive conclusions.</li>
+  <li><strong>Inference</strong> — Deducing restricted information from permitted data.</li>
+  <li><strong>Normalization</strong> — 1NF (eliminate repeating groups) → 2NF (remove partial dependencies) → 3NF (remove transitive dependencies). Reduces redundancy and anomalies.</li>
+</ul>
+<h4>DevSecOps Pipeline Security</h4>
+<ul>
+  <li><strong>Pre-commit:</strong> IDE security plugins, secret detection (GitLeaks, TruffleHog).</li>
+  <li><strong>Build:</strong> SAST, SCA (dependency scanning), container image scanning.</li>
+  <li><strong>Test:</strong> DAST, IAST, fuzzing, security acceptance tests.</li>
+  <li><strong>Deploy:</strong> IaC scanning (Terraform, CloudFormation), runtime protection.</li>
+  <li><strong>Monitor:</strong> RASP, WAF, SIEM, continuous vulnerability scanning.</li>
+</ul>
+<h4>AI/ML &amp; Emerging Technology Security</h4>
+<ul>
+  <li><strong>Data Poisoning</strong> — Corrupting training data to manipulate model behavior.</li>
+  <li><strong>Adversarial Inputs</strong> — Crafted inputs that fool ML models into misclassification.</li>
+  <li><strong>Model Extraction</strong> — Stealing model parameters through systematic queries.</li>
+  <li><strong>Prompt Injection</strong> — Manipulating LLM behavior through crafted prompts.</li>
+  <li>Blockchain: immutable ledger, consensus mechanisms, smart contract vulnerabilities (reentrancy).</li>
+</ul>
+</div></div>
+</div>
+
+<!-- DOMAIN 8 QUIZ -->
+<div class="quiz-section" id="q8">
+<div class="quiz-header" onclick="toggleCard(this)"><h3><span class="q-icon">📝</span> Domain 8 — Practice Questions (10)</h3><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+<div class="topic-card-body"><div class="quiz-inner" id="quiz8">
+
+<div class="q-item" data-correct="C"><div class="q-text">Q1. The BEST defense against SQL injection is:</div><div class="q-options"><label><input type="radio" name="d8q1" value="A"> A. Input validation on the client side</label><label><input type="radio" name="d8q1" value="B"> B. WAF rules</label><label><input type="radio" name="d8q1" value="C"> C. Parameterized queries (prepared statements)</label><label><input type="radio" name="d8q1" value="D"> D. Output encoding</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>Parameterized queries (prepared statements) separate SQL code from data, making injection impossible. WAF and validation are defense-in-depth but parameterized queries are the primary defense.</div></div>
+
+<div class="q-item" data-correct="B"><div class="q-text">Q2. "Shift left" in software development means:</div><div class="q-options"><label><input type="radio" name="d8q2" value="A"> A. Moving to a different development methodology</label><label><input type="radio" name="d8q2" value="B"> B. Integrating security earlier in the SDLC</label><label><input type="radio" name="d8q2" value="C"> C. Using more left-aligned code formatting</label><label><input type="radio" name="d8q2" value="D"> D. Shifting deployment to cloud</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>"Shift left" means integrating security activities earlier (leftward on a timeline) in the SDLC — during requirements and design rather than waiting until testing or deployment.</div></div>
+
+<div class="q-item" data-correct="A"><div class="q-text">Q3. The ACID property that ensures a transaction is "all or nothing" is:</div><div class="q-options"><label><input type="radio" name="d8q3" value="A"> A. Atomicity</label><label><input type="radio" name="d8q3" value="B"> B. Consistency</label><label><input type="radio" name="d8q3" value="C"> C. Isolation</label><label><input type="radio" name="d8q3" value="D"> D. Durability</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>Atomicity ensures that a transaction either completes entirely or rolls back completely — no partial execution.</div></div>
+
+<div class="q-item" data-correct="D"><div class="q-text">Q4. A TOCTOU attack exploits:</div><div class="q-options"><label><input type="radio" name="d8q4" value="A"> A. Buffer boundaries</label><label><input type="radio" name="d8q4" value="B"> B. SQL parsers</label><label><input type="radio" name="d8q4" value="C"> C. XML entities</label><label><input type="radio" name="d8q4" value="D"> D. A race condition between checking and using a resource</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>Time-of-Check to Time-of-Use (TOCTOU) exploits the timing gap between when a condition is verified and when the resource is actually used, allowing the condition to change.</div></div>
+
+<div class="q-item" data-correct="C"><div class="q-text">Q5. Which development model is risk-driven with iterative cycles?</div><div class="q-options"><label><input type="radio" name="d8q5" value="A"> A. Waterfall</label><label><input type="radio" name="d8q5" value="B"> B. Agile</label><label><input type="radio" name="d8q5" value="C"> C. Spiral</label><label><input type="radio" name="d8q5" value="D"> D. RAD</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>The Spiral model is risk-driven, with each iteration including risk analysis. It's ideal for large, complex, high-risk projects.</div></div>
+
+<div class="q-item" data-correct="A"><div class="q-text">Q6. Database polyinstantiation is used to:</div><div class="q-options"><label><input type="radio" name="d8q6" value="A"> A. Allow multiple rows with the same key at different classification levels</label><label><input type="radio" name="d8q6" value="B"> B. Speed up database queries</label><label><input type="radio" name="d8q6" value="C"> C. Encrypt database columns</label><label><input type="radio" name="d8q6" value="D"> D. Normalize tables to third normal form</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>Polyinstantiation creates multiple records with the same primary key at different classification levels, preventing users from inferring the existence of higher-classified data.</div></div>
+
+<div class="q-item" data-correct="B"><div class="q-text">Q7. XSS attacks can be prevented by:</div><div class="q-options"><label><input type="radio" name="d8q7" value="A"> A. Parameterized queries</label><label><input type="radio" name="d8q7" value="B"> B. Output encoding and Content Security Policy headers</label><label><input type="radio" name="d8q7" value="C"> C. Anti-CSRF tokens</label><label><input type="radio" name="d8q7" value="D"> D. ASLR and DEP</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>Output encoding converts special characters into safe representations, and CSP headers restrict which scripts can execute, effectively preventing XSS.</div></div>
+
+<div class="q-item" data-correct="D"><div class="q-text">Q8. The CMMI Optimizing level represents:</div><div class="q-options"><label><input type="radio" name="d8q8" value="A"> A. Chaotic, undocumented processes</label><label><input type="radio" name="d8q8" value="B"> B. Standardized processes across the organization</label><label><input type="radio" name="d8q8" value="C"> C. Metrics-driven process management</label><label><input type="radio" name="d8q8" value="D"> D. Continuous process improvement</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>CMMI Level 5 (Optimizing) represents continuous process improvement through quantitative feedback and innovative practices.</div></div>
+
+<div class="q-item" data-correct="C"><div class="q-text">Q9. An attacker corrupts an ML model's training data. This is known as:</div><div class="q-options"><label><input type="radio" name="d8q9" value="A"> A. Prompt injection</label><label><input type="radio" name="d8q9" value="B"> B. Adversarial input</label><label><input type="radio" name="d8q9" value="C"> C. Data poisoning</label><label><input type="radio" name="d8q9" value="D"> D. Model extraction</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>Data poisoning involves corrupting training data to manipulate the model's behavior, causing it to make incorrect predictions or classifications.</div></div>
+
+<div class="q-item" data-correct="A"><div class="q-text">Q10. ASLR (Address Space Layout Randomization) defends against:</div><div class="q-options"><label><input type="radio" name="d8q10" value="A"> A. Buffer overflow attacks</label><label><input type="radio" name="d8q10" value="B"> B. SQL injection</label><label><input type="radio" name="d8q10" value="C"> C. XSS</label><label><input type="radio" name="d8q10" value="D"> D. CSRF</label></div><button class="check-btn" onclick="checkAnswer(this)">Check Answer</button><div class="q-answer"><span class="ans-label"></span>ASLR randomizes memory layout, making it much harder for attackers to predict where code and data reside — a key defense against buffer overflow exploitation.</div></div>
+
+<div class="score-bar" id="score-quiz8"></div>
+<button class="check-btn" style="margin-top:14px" onclick="scoreQuiz('quiz8','score-quiz8',10)">Score All — Domain 8</button>
+</div></div>
+</div>
+</section>
+
+</main>
+</div>
+
+<!-- ══════ JAVASCRIPT ══════ -->
+<script>
+function toggleCard(el){el.closest('.topic-card,.quiz-section').classList.toggle('open')}
+
+function toggleAll(btn,secId){
+  const sec=document.getElementById(secId);
+  const cards=sec.querySelectorAll('.topic-card,.quiz-section');
+  const allOpen=[...cards].every(c=>c.classList.contains('open'));
+  cards.forEach(c=>{allOpen?c.classList.remove('open'):c.classList.add('open')});
+  btn.textContent=allOpen?'Expand All':'Collapse All';
+}
+
+function checkAnswer(btn){
+  const item=btn.closest('.q-item');
+  const correct=item.dataset.correct;
+  const selected=item.querySelector('input[type="radio"]:checked');
+  const ansDiv=item.querySelector('.q-answer');
+  const label=ansDiv.querySelector('.ans-label');
+  if(!selected){ansDiv.style.display='block';ansDiv.className='q-answer wrong';label.textContent='⚠ Please select an answer first.';label.className='ans-label wrong-label';return}
+  ansDiv.style.display='block';
+  if(selected.value===correct){
+    ansDiv.className='q-answer correct';label.textContent='✓ Correct!  ';label.className='ans-label right';
+  }else{
+    ansDiv.className='q-answer wrong';label.textContent='✗ Incorrect. Correct answer: '+correct+'.  ';label.className='ans-label wrong-label';
+  }
+}
+
+function scoreQuiz(quizId,scoreId,total){
+  const quiz=document.getElementById(quizId);
+  const items=quiz.querySelectorAll('.q-item');
+  let score=0;
+  items.forEach(item=>{
+    const correct=item.dataset.correct;
+    const sel=item.querySelector('input[type="radio"]:checked');
+    // Auto-reveal answers
+    const btn=item.querySelector('.check-btn');
+    if(btn)checkAnswer(btn);
+    if(sel&&sel.value===correct)score++;
+  });
+  const bar=document.getElementById(scoreId);
+  bar.style.display='block';
+  const pct=Math.round((score/total)*100);
+  let msg=pct>=80?'Excellent!':pct>=60?'Good — review missed topics.':'Needs more study — revisit this domain.';
+  bar.innerHTML='<strong>'+score+'/'+total+' ('+pct+'%)</strong> — '+msg;
+}
+
+// Sidebar active state
+const links=document.querySelectorAll('.sidebar a[href^="#domain"]');
+const sections=document.querySelectorAll('.domain-section');
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      links.forEach(l=>l.classList.remove('active'));
+      const a=document.querySelector('.sidebar a[href="#'+e.target.id+'"]');
+      if(a)a.classList.add('active');
+    }
+  });
+},{rootMargin:'-15% 0px -75% 0px'});
+sections.forEach(s=>observer.observe(s));
+</script>
+</body>
+</html>
